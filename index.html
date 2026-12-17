@@ -959,7 +959,7 @@ const IMG = {
     { id: 'telemed', name: 'Врач онлайн', sub: '3 консультации', img: 'g_tele', gimg: 'gc_tele', hero: 'gh_tele', grp: 'svc', tint: '#eecfe1' },
     { id: 'master', name: 'Мастер на' + NB + 'час', sub: '2 услуги на' + NB + 'выбор', img: 'r_cone', gimg: 'gc_master', hero: 'gh_master', grp: 'svc', tint: '#fce2b1' },
     { id: 'checkup', name: 'Чек-ап', sub: 'Базовый', img: 'r_aid', gimg: 'gc_checkup', hero: 'gh_checkup', grp: 'svc', tint: '#e3eefe' },
-    { id: 'road', name: 'Помощь с' + NB + 'авто', sub: '2 услуги на' + NB + 'выбор', img: 'g_road', gimg: 'gc_road', hero: 'gh_road', grp: 'svc', tint: '#bff0a8' },
+    { id: 'road', name: 'Техпомощь', sub: '2 услуги на' + NB + 'выбор', img: 'g_road', gimg: 'gc_road', hero: 'gh_road', grp: 'svc', tint: '#bff0a8' },
     { id: 'law', name: 'Юрист', sub: 'Устная онлайн консультация', img: 'g_law', gimg: 'gc_law', hero: 'gh_law', grp: 'svc', tint: '#eecfe1' }
   ];
   const GIFT = id => GIFTS.find(g => g.id === id);
@@ -1031,7 +1031,7 @@ const IMG = {
   const FAQ_A = {
     'Что можно застраховать?': ['Карты и счета — от мошенников, до' + NB + '200' + NNB + '000' + NNB + '₽.', 'Телефон — при повреждении, до' + NB + '20' + NNB + '000' + NNB + '₽.', 'Здоровье — при травмах, до' + NB + '400' + NNB + '000' + NNB + '₽.', 'Можно выбрать одно, два или всё сразу. Каждая страховка — 299' + NB + '₽ в' + NB + 'месяц'],
     'Можно ли поменять состав?': ['Да, хоть каждый месяц.', 'Можно заменить одну страховку на другую, добавить или убрать.', 'Новый состав начнёт действовать с' + NB + '1' + NB + 'числа следующего месяца'],
-    'Как работают подарки?': ['За каждую страховку — один подарок в' + NB + 'месяц: психолог, юрист, врач онлайн, мастер на' + NB + 'час, чек-ап или помощь с' + NB + 'авто.', 'Подарки станут доступны через 5' + NB + 'дней после оплаты.', 'Каждый месяц их можно выбрать заново']
+    'Как работают подарки?': ['За каждую страховку — один подарок в' + NB + 'месяц: психолог, юрист, врач онлайн, мастер на' + NB + 'час, чек-ап или техпомощь.', 'Подарки станут доступны через 5' + NB + 'дней после оплаты.', 'Каждый месяц их можно выбрать заново']
   };
   const FAQ_Q = Object.keys(FAQ_A);
   const faq = qs => '<div class="card faq">' + qs.map(q => '<div class="q r16s"' + (FAQ_A[q] ? ' data-act="faq" data-arg="' + FAQ_Q.indexOf(q) + '"' : '') + '><span>' + q + '</span>' + chevR() + '</div>').join('') + '<span class="btn-s wide">Все вопросы</span></div>';
@@ -1758,7 +1758,7 @@ const IMG = {
     'ok-buy': () => { S = fresh(); S.policy = preset(); open(AFTER.slice(), 'success', { kind: 'buy' }); },
     'vit-after': () => { keepOwn(); open([], 'vitrina'); },
     'gift-info': () => { keepOwn(); open(AFTER.slice(), 'giftInfo', { id: 'road' }); },
-    'gift-own': () => { keepOwn(); P.today = 'mar9'; S.gtab = 'apr'; open(AFTER.concat([F('gifts')]), 'giftInfo', { id: 'psy', own: true }); },
+    'gift-own': () => { keepOwn(); P.today = 'mar9'; S.gtab = 'apr'; open(AFTER.concat([F('gifts')]), 'giftInfo', { id: 'road', own: true }); },
     vygoda: () => { keepOwn(); open(AFTER.slice(), 'vygoda'); },
     gifts: () => { keepOwn(); S.gtab = renewed() ? 'may' : 'apr'; S.sel = []; open(AFTER.slice(), 'gifts'); },
     'gift-ok': () => { keepOwn(); P.today = 'apr1'; S.gifts.may = DEF_GIFTS.slice(0, slots('may')); S.gtab = 'may'; open(AFTER.concat([F('gifts')]), 'giftOk'); },
