@@ -640,6 +640,9 @@ img { display: block; }
 .add-cov .btn-s { margin-top: 12px; }
 .code-card { display: flex; align-items: center; gap: 12px; padding: 16px; }
 .code-t { flex: 1; min-width: 0; }
+.code-btn { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: -12px -12px -12px 0; color: #121213; transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+.code-btn:active { opacity: 1; transform: scale(.88); }
+.code-btn.done svg { animation: fx-pop .34s cubic-bezier(.3,1.6,.5,1); }
 .gi-l { padding: 4px 20px 0; display: flex; flex-direction: column; gap: 8px; }
 .ck .acc { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.02); }
 .ck .acc.open .acc-h { padding-bottom: 12px; }
@@ -1390,9 +1393,11 @@ const IMG = {
       ['Как проходит', ['Специалист приедет к месту стоянки', 'Для владельца авто или его законного представителя']],
       ['Что не входит', 'Эвакуатор. Работы дороже 2' + NB + '000' + NB + '₽ за выезд — разницу доплачиваете сами']]
   };
+  const COPY_I = '<svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M18.355 6.54h-1.94V4.69a2.69 2.69 0 0 0-1.646-2.484A2.7 2.7 0 0 0 13.745 2h-8.05a2.68 2.68 0 0 0-2.67 2.69v10.09a2.68 2.68 0 0 0 2.67 2.69h1.94v1.85a2.68 2.68 0 0 0 2.67 2.68h8a2.68 2.68 0 0 0 2.67-2.68V9.23a2.69 2.69 0 0 0-2.62-2.69M7.635 9.23v6.74h-1.94a1.18 1.18 0 0 1-1.17-1.19V4.69a1.18 1.18 0 0 1 1.17-1.19h8.05a1.18 1.18 0 0 1 1.17 1.19v1.85h-4.61a2.69 2.69 0 0 0-2.67 2.69"/></svg>';
+  const COPY_OK = '<svg width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4.5 11.795l4.221 4.221a1.596 1.596 0 0 0 2.272 0L19.5 7.51"/></svg>';
   SCREENS.giftInfo = p => {
     const g = GIFT(p.id), d = GINFO[p.id] || [];
-    const code = p.own ? '<div class="px" style="padding-top:8px"><div class="card code-card"><div class="code-t"><div class="r14 sec">Промокод</div><div class="h20">ALFA-7K2M</div></div><button class="btn-s code-btn" data-act="copyCode">Скопировать</button></div></div>' : '';
+    const code = p.own ? '<div class="px gi-h"><div class="h20">Как воспользоваться</div></div><div class="px"><div class="card code-card"><div class="code-t"><div class="r14 sec">Промокод</div><div class="h20">ALFA-7K2M</div></div><button class="code-btn" data-act="copyCode" aria-label="Скопировать">' + COPY_I + '</button></div></div>' : '';
     return {
       head: { title: '' },
       body: '<div class="px gi-top"><div class="gi-hero">' + im(g.hero) + '</div></div>' +
@@ -1578,7 +1583,12 @@ const IMG = {
     dir: a => { const x = a.split(':'); go('dir', { k: x[0], ctx: x[1] }); },
     terms: a => { const x = a.split(':'); go('terms', { k: x[0], lv: +x[1], ctx: x[2] }); },
     giftInfo: a => { const x = String(a).split(':'); go('giftInfo', { id: x[0], own: x[1] === 'own' }); },
-    copyCode: () => { try { navigator.clipboard.writeText('ALFA-7K2M').catch(() => {}); } catch (e) {} const b = document.querySelector('.code-btn'); if (b) b.textContent = 'Скопировано'; },
+    copyCode: () => {
+      try { navigator.clipboard.writeText('ALFA-7K2M').catch(() => {}); } catch (e) {}
+      const b = document.querySelector('.code-btn'); if (!b) return;
+      b.innerHTML = COPY_OK; b.classList.remove('done'); void b.offsetWidth; b.classList.add('done');
+      clearTimeout(b._t); b._t = setTimeout(() => { b.innerHTML = COPY_I; b.classList.remove('done'); }, 1600);
+    },
     lv: a => { const x = a.split(':'), k = x[0], v = +x[1]; S.lv[k] = v; if (x[2] === 'info' && S.draft[k]) S.draft[k] = v; render(); },
     buyOne: k => { S.cmode = 'buy'; S.draft = {}; S.draft[k] = S.lv[k]; S.pre = []; go('pick'); },
     pickDir: k => { if (S.policy) return ACT.toSwap(); startDraft(); S.pre = []; S.draft[k] = S.lv[k]; go('constructor'); },
