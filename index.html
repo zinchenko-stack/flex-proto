@@ -95,6 +95,8 @@ img { display: block; }
 .body.bck { animation: bck .26s cubic-bezier(.2, .8, .2, 1); }
 @keyframes fwd { from { opacity: 0; transform: translateX(18px); } }
 @keyframes bck { from { opacity: 0; transform: translateX(-18px); } }
+.body.tab > :not(.mtabs) { animation: tabin .22s ease-out; }
+@keyframes tabin { from { opacity: 0; transform: translateY(4px); } }
 .foot { flex: none; position: relative; padding: 16px 20px 20px; background: var(--bg); }
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; background: linear-gradient(rgba(250, 250, 250, 0), var(--bg)); pointer-events: none; }
 .nav { flex: none; height: 24px; display: grid; place-items: center; background: var(--bg); }
@@ -125,6 +127,21 @@ img { display: block; }
 .btn-s.wide { width: 100%; }
 [data-act] { -webkit-tap-highlight-color: transparent; }
 [data-act]:active:not([disabled]) { opacity: .72; }
+:is(.btn, .btn-s, .sc-b, .tag, .ib, .wk-b, .lk-t, .gc, .wk, .card.more, .card.upsell) { transition: transform .16s cubic-bezier(.2,.8,.2,1); }
+:is(.btn, .btn-s, .sc-b, .tag, .ib, .wk-b):active:not([disabled]) { opacity: 1; transform: scale(.96); }
+:is(.lk-t, .gc, .wk, .card.more, .card.upsell):active { opacity: 1; transform: scale(.98); }
+.gc:has(.gc-cb:active) { transform: none; }
+.fx:is(.btn, .btn-s, .sc-b, .tag, .ib, .wk-b, .lk-t, .gc, .wk) { animation: fx-rel .42s cubic-bezier(.3,1.5,.5,1); }
+@keyframes fx-rel { from { transform: scale(.96); } }
+.gc-cb.fx svg, .pk-r.fx .cb svg { animation: fx-pop .34s cubic-bezier(.3,1.6,.5,1); }
+@keyframes fx-pop { from { transform: scale(.4); opacity: .3; } }
+.btn.tick .b2-m, .btn.tick .b2-s { animation: tick .3s cubic-bezier(.2,.8,.2,1); }
+.btn.tick:not(.btn2) { animation: tick-c .3s ease-out; }
+@keyframes tick { from { opacity: 0; transform: translateY(6px); } }
+@keyframes tick-c { from { color: transparent; } }
+.okc-ic { animation: ok-pop .5s cubic-bezier(.3,1.5,.5,1) .12s both; }
+@keyframes ok-pop { from { transform: scale(.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .card { display: block; width: 100%; border-radius: 24px; background: #fff; box-shadow: var(--sh1); }
 .pad { padding: 16px; }
 .chev-r { transform: scaleX(-1); color: #747474; }
@@ -335,6 +352,16 @@ img { display: block; }
 .cv-coach .fc img { position: absolute; left: -6.22%; top: -6.25%; width: 113%; height: 113%; }
 .cv-coach .bb { flex: 1; padding: 22px 20px; border-radius: 24px 24px 24px 4px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.02); font: 400 14px/20px var(--sf); color: var(--text); }
 .cv-coach + .sc-grid, .cv-coach + .gc-grid { padding-top: 8px; }
+.cv-coach.hg .fc img { left: -11.88%; top: -11.72%; width: 123.76%; height: 123.76%; }
+.chg { padding: 0 20px 20px; }
+.chg-h { padding: 20px 0 12px; font: 500 20px/28px var(--sf); letter-spacing: -.15px; color: var(--text); }
+.chg-r { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+.chg-r > img { width: 48px; height: 48px; flex: none; object-fit: contain; }
+.chg-r > img.ins { transform: scale(1.22); }
+.chg-t .r16, .chg-t .r14 { padding: 2px 0; line-height: 20px; }
+.chg-t .r16 { letter-spacing: -.24px; }
+.chg-d { padding-bottom: 20px; font: 400 14px/20px var(--sf); letter-spacing: -.08px; color: var(--text); }
+.chg-d u { text-underline-offset: 2px; }
 .foot.coverage-price { padding-top: 0; }
 .sheet.vg { top: 48px; }
 .head.main.vg-h .t { line-height: 32px; letter-spacing: 0; }
@@ -466,9 +493,11 @@ img { display: block; }
 .alv { padding: 48px 20px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .alv > img { width: 80px; height: 80px; object-fit: contain; margin-bottom: 24px; }
 .alv-ic { width: 80px; height: 80px; display: grid; place-items: center; margin-bottom: 24px; }
-.alv-ic img { width: 59.4px; height: 59.4px; object-fit: contain; } 
-.alv-t { font: 500 20px/28px var(--sf); letter-spacing: -.15px; color: var(--text); }
-.alv-s { margin-top: 12px; font: 400 16px/24px var(--sf); letter-spacing: -.24px; color: var(--text); }
+.alv-ic img { width: 59.4px; height: 59.4px; object-fit: contain; }
+.alv-ic img { animation: hg-flip 4s cubic-bezier(.65,0,.35,1) 1s infinite; }
+@keyframes hg-flip { 0%, 80% { transform: rotate(0); } 100% { transform: rotate(180deg); } } 
+.alv-t { text-wrap: balance; font: 500 20px/28px var(--sf); letter-spacing: -.15px; color: var(--text); }
+.alv-s { text-wrap: balance; margin-top: 12px; font: 400 16px/24px var(--sf); letter-spacing: -.24px; color: var(--text); }
 .alv-q { margin-top: 12px; font: 400 14px/20px var(--sf); letter-spacing: -.08px; color: var(--text2); }
 .alv-b { width: 100%; min-height: 56px; margin-top: 24px; padding: 4px 24px; border-radius: 999px; background: var(--t100); color: var(--text); font: 500 16px/20px var(--sf); letter-spacing: -.05px; }
 .gempty img { width: 96px; height: 96px; margin: 0 auto 16px; object-fit: contain; }
@@ -976,7 +1005,7 @@ const IMG = {
     const changed = ORDER.filter(k => from[k] && to[k] && from[k] !== to[k]);
     return { added: added, removed: removed, changed: changed, any: added.length + removed.length + changed.length > 0 };
   }
-  let animDir = '';
+  let animDir = '', fxTap = null;
   function go(id, p) { S.stack.push({ id: id, p: p || {} }); animDir = 'fwd'; render(); }
   function replace(id, p) { S.stack[S.stack.length - 1] = { id: id, p: p || {} }; animDir = 'fwd'; render(); }
   function back() { if (S.stack.length > 1) { S.stack.pop(); animDir = 'bck'; render(); } }
@@ -1301,11 +1330,9 @@ const IMG = {
       text = 'Скоро спишется ' + fmt(p.kind === 'grow' ? p.amt : sum(pNow())) + '.<br>Подтверждение будет ждать в' + NB + 'почте, а' + NB + 'полис в' + NB + 'личном кабинете';
       foot = btn('К полису', 'toCabinet');
     } else {
-      title = S.swapMsg ? 'Замена сохранена' : 'Изменения сохранены';
-      text = 'С ' + CH().d + ' ' + fmt(sum(pNext())) + ' в' + NB + 'месяц и' + NB + giftW(gN(pNext())) + '. До этого прежнее покрытие' +
-        (renewed() ? '' : '. Подарки на' + NB + 'январь можно выбрать с' + NB + '8' + NB + 'декабря');
-      if (S.swapMsg) text = S.swapMsg;
-      foot = renewed() && free('may') ? btn('Выбрать подарки на январь', 'toGifts', 'may') : btn('Готово', 'afterChange');
+      title = 'Изменения сохранены';
+      text = 'Они начнут действовать с' + NB + CH().d;
+      foot = btn('К полису', 'toCabinet');
     }
     return {
       head: { title: '' },
@@ -1329,7 +1356,7 @@ const IMG = {
       '<span class="cb' + (on ? ' on' : '') + '">' + (on ? SVG.check20 : '<i></i>') + '</span></div>';
   }
   SCREENS.pick = () => {
-    const n = gN(S.draft), ch = S.pre, over = ch.length > n;
+    const n = gN(S.draft), ch = S.pre;
     const row = g => {
       const on = ch.includes(g.id), dim = !on && ch.length >= n;
       return '<div class="pk-r' + (dim ? ' dim' : '') + '"' + (dim ? '' : ' data-act="prePick" data-arg="' + g.id + '"') + '>' + im(g.img) +
@@ -1339,8 +1366,7 @@ const IMG = {
     };
     return {
       head: { title: 'Выберите подарки' },
-      body: (over ? '<div class="px" style="padding-top:12px"><div class="r16 att">Теперь доступ' + (n === 1 ? 'ен ' : 'но ') + giftW(n) + '. Выберите, ' + (n === 1 ? 'какой' : 'какие') + ' оставить</div></div>' : '') +
-        '<div class="gc-grid">' + GIFTS.map(g => gCard(g, ch.includes(g.id) ? 'on' : ch.length >= n ? 'dim' : 'off', 'prePick')).join('') + '</div>',
+      body: '<div class="gc-grid">' + GIFTS.map(g => gCard(g, ch.includes(g.id) ? 'on' : ch.length >= n ? 'dim' : 'off', 'prePick')).join('') + '</div>',
       footCls: 'f20',
       foot: ch.length !== n ? '<button class="btn off" disabled>Выбрано ' + Math.min(ch.length, n) + ' из' + NB + n + '</button>' : btn('Подтвердить', 'preNext')
     };
@@ -1498,10 +1524,9 @@ const IMG = {
     if (!saved) {
       if (!keys(draft).length) foot = chooseInsurance;
       else if (delta) {
-        foot = pricePlate((delta > 0 ? '+' + fmt(delta) : fmt(sum(draft))) + ' в месяц',
-          giftW(gN(draft)) + ' каждый месяц', 'toResize', delta < 0);
+        foot = pricePlate(fmt(sum(draft)) + ' в' + NB + 'месяц', 'Выберите ' + giftW(gN(draft)), 'toResize');
       } else {
-        foot = exchange ? btn('Подтвердить', 'confirmSwap') : btn('Оставить как есть', 'keepNext');
+        foot = exchange ? btn('Продолжить', 'toChangeCk') : btn('Оставить как есть', 'keepNext');
       }
     }
     return {
@@ -1523,39 +1548,19 @@ const IMG = {
         '<div class="body' + (animDir ? ' ' + animDir : '') + '"><div class="vg-car">' + cards + '</div>' + im('vg_rest', 'vg-rest') + '</div><div class="nav"><i></i></div></div>'
     };
   };
-  SCREENS.swapCk = () => {
-    const was = pNext(), now = S.draft, gone = ORDER.filter(k => was[k] && !now[k]), add = ORDER.filter(k => now[k] && !was[k]), stay = ORDER.filter(k => was[k] && now[k]);
-    const r = (k, t, off) => '<div class="swc-r">' + im(DIRS[k].img) + '<div><div class="r14 sec">' + t + '</div><div class="r16' + (off ? ' off' : '') + '">' + DIRS[k].name + '</div></div></div>';
+  SCREENS.changeCk = () => {
+    const was = pNext(), now = S.draft, add = ORDER.filter(k => now[k] && !was[k]), gone = ORDER.filter(k => was[k] && !now[k]);
+    const row = (img, t, sub) => '<div class="chg-r">' + img + '<div class="chg-t"><div class="r16">' + t + '</div><div class="r14 sec">' + sub + '</div></div></div>';
+    const ins = k => row(im(SC[k][0], 'ins'), DIRS[k].name, SC[k][2].replace('<br>', ' '));
+    const sec = (t, rows) => rows.length ? '<div class="chg-h">' + t + '</div>' + rows.join('') : '';
+    const gifts = S.cmode === 'swap' ? [] : S.pre.map(GIFT).map(g => row(im(g.gimg), g.name, g.sub));
     return {
-      head: { title: 'Подтверждение', sub: 'Замена направления' },
-      body: '<div class="ck">' +
-        '<div class="card swc">' + gone.map(k => r(k, 'До 31' + NB + 'декабря', true)).join('') +
-          '<div class="swc-ar">' + ic('chevDown') + '</div>' +
-          add.map(k => r(k, 'С 1' + NB + 'января', false)).join('') +
-          stay.map(k => r(k, 'Остаётся', false)).join('') + '</div>' +
-        '<div class="r14 sec" style="padding:0 4px">Цена и подарки не меняются, сейчас ничего не спишем</div>' +
-        '<div class="card swc"><div class="doc-row">' + ic('doc') + '<span class="r16s">Условия страхования ' + add.map(k => DIRS[k].gen).join(' и ') + '</span></div></div>' +
-        '</div>',
-      foot: btn('Подтвердить замену', 'swapPay')
-    };
-  };
-  const SHR_COV = { cards: 'Выплаты до' + NB + '200' + NB + '000' + NB + '₽', phone: 'Ремонт до' + NB + '20' + NB + '000' + NB + '₽', health: 'Выплаты до' + NB + '400' + NB + '000' + NB + '₽' };
-  SCREENS.shrink = () => {
-    const was = pNext(), now = S.draft, gone = ORDER.filter(k => was[k] && !now[k]), stay = keys(now), n = gN(now);
-    const row = (icon, t, sub) => '<div class="shr-r">' + icon + '<div><div class="r16">' + t + '</div><div class="r14 sec">' + sub + '</div></div></div>';
-    const gifts = S.pre.slice(0, n).map(GIFT);
-    const giftRows = gifts.length
-      ? gifts.map(g => row('<span class="shr-ic" style="background:' + g.tint + '">' + im(g.gimg) + '</span>', g.name, 'Подарок каждый месяц')).join('')
-      : row('<span class="shr-ic">' + im('lk_gift') + '</span>', giftW(n) + ' каждый месяц', 'Выбрать можно в' + NB + 'кабинете');
-    return {
-      head: { title: '' },
-      body: '<div class="shr">' +
-        '<div class="h26">Уберём страховку ' + gone.map(k => DIRS[k].gen).join(' и ') + ' с' + NB + CH().d + '</div>' +
-        '<div class="r16 shr-s">' + fmt(sum(now)) + ' в' + NB + 'месяц вместо ' + fmt(sum(was)) + '</div>' +
-        '<div class="h20 shr-h">Что останется</div>' +
-        stay.map(k => row('<span class="shr-ic">' + im(SC[k][0]) + '</span>', DIRS[k].name, SHR_COV[k])).join('') + giftRows +
-        '</div>',
-      foot: '<div class="shr-d">Нажимая на' + NB + 'кнопку, вы соглашаетесь с' + NB + '<u>условиями страхования</u> и' + NB + '<u>поручением</u></div>' + btn('Подтвердить', 'pay')
+      head: { title: 'Подтверждение' },
+      body: '<div class="cv-coach hg"><span class="fc">' + im('hourglass') + '</span><div class="bb">Изменения начнут действовать с' + NB + CH().d + '</div></div>' +
+        '<div class="chg">' + sec('Добавим', add.map(ins)) + sec('Уберём', gone.map(ins)) + sec('Подарки на' + NB + 'январь', gifts) + '</div>',
+      footCls: 'f20',
+      foot: '<div class="chg-d">Нажимая на' + NB + 'кнопку, вы соглашаетесь с' + NB + '<u>условиями страхования</u> и' + NB + '<u>поручением</u></div>' +
+        pricePlate('Перейти', S.cmode === 'swap' ? 'Без доплаты' : 'за ' + fmt(sum(now)) + ' в' + NB + 'месяц', 'changePay')
     };
   };
   function startDraft() {
@@ -1596,7 +1601,7 @@ const IMG = {
     toCheckout: () => { if (S.cmode === 'buy') { if (S.stack.some(x => x.id === 'pick')) backTo('pick'); else go('pick'); } else { S.acc = accDefault(); go('checkout'); } },
     prePick: id => { const i = S.pre.indexOf(id); if (i >= 0) S.pre.splice(i, 1); else if (S.pre.length < gN(S.draft)) S.pre.push(id); render(); },
     wantMore: () => { S.cmode = 'buy'; go('constructor'); },
-    preNext: () => { if (S.cmode === 'shrink') return go('shrink'); S.acc = accDefault(); go('checkout'); },
+    preNext: () => { if (S.cmode === 'grow' || S.cmode === 'shrink') return go('changeCk'); S.acc = accDefault(); go('checkout'); },
     preLater: () => { S.pre = []; S.acc = accDefault(); go('checkout'); },
     acc: id => { S.acc[id] = !S.acc[id]; render(); },
     pay: () => {
@@ -1611,18 +1616,18 @@ const IMG = {
         S.next = same(nx, pNow()) ? null : nx; S.sel = []; S.insNext = true;
         if (grow) S.gifts.may = S.pre.slice(0, slots('may'));
         if (S.gifts.may.length > slots('may')) S.gifts.may = S.gifts.may.slice(0, slots('may'));
-        while (S.stack.length > 1 && ['constructor', 'checkout', 'swapCk', 'shrink', 'dir', 'pick'].includes(S.stack[S.stack.length - 1].id)) S.stack.pop();
+        while (S.stack.length > 1 && ['constructor', 'checkout', 'dir', 'pick'].includes(S.stack[S.stack.length - 1].id)) S.stack.pop();
         go('success', S.cmode === 'grow' ? { kind: 'grow', amt: paid } : { kind: 'change' });
       }
     },
-    afterChange: () => { S.swapMsg = null; if (S.ret === 'coverage' && S.stack.some(x => x.id === 'coverage')) { S.ctab = 'next'; S.swap = null; backTo('coverage'); return; } if (S.ret === 'gifts' && S.stack.some(x => x.id === 'gifts')) { S.gtab = 'may'; S.sel = []; backTo('gifts'); } else ACT.toCabinet(); },
+    afterChange: () => { if (S.ret === 'coverage' && S.stack.some(x => x.id === 'coverage')) { S.ctab = 'next'; S.swap = null; backTo('coverage'); return; } if (S.ret === 'gifts' && S.stack.some(x => x.id === 'gifts')) { S.gtab = 'may'; S.sel = []; backTo('gifts'); } else ACT.toCabinet(); },
     toGifts: m => {
       S.gtab = m || 'apr'; S.sel = [];
       if (S.stack[S.stack.length - 1].id === 'success') S.stack.pop();
       if (S.stack[S.stack.length - 1].id === 'gifts') { animDir = 'fwd'; render(); } else go('gifts');
     },
     toCabinet: () => { if (S.stack.some(x => x.id === 'cabinet')) backTo('cabinet'); else { S.stack = [{ id: 'vitrina', p: {} }]; go('cabinet'); } },
-    gtab: m => { S.gtab = m; S.sel = []; render(); },
+    gtab: m => { S.gtab = m; S.sel = []; animDir = 'tab'; render(); },
     vygoda: () => go('vygoda'),
     vgGifts: () => { S.gtab = renewed() ? 'may' : 'apr'; S.sel = []; go('gifts'); },
     pick: id => { const i = S.sel.indexOf(id); if (i >= 0) S.sel.splice(i, 1); else if (S.sel.length < free(S.gtab)) S.sel.push(id); render(); },
@@ -1630,31 +1635,28 @@ const IMG = {
     toCoverage: t => { S.ctab = t === 'next' ? 'next' : 'now'; S.swap = null; go('coverage'); },
     toSwap: () => ACT.toCoverage('next'),
     toResize: () => {
-      S.cmode = sum(swapDraft()) > sum(pNext()) ? 'grow' : 'shrink'; S.draft = Object.assign({}, swapDraft()); S.ret = 'coverage'; S.swapMsg = null;
-      if (S.cmode === 'grow') { S.pre = []; go('pick'); return; }
-      S.pre = S.gifts.may.slice();
-      go(S.pre.length > gN(S.draft) ? 'pick' : 'shrink');
+      S.cmode = sum(swapDraft()) > sum(pNext()) ? 'grow' : 'shrink'; S.draft = Object.assign({}, swapDraft()); S.ret = 'coverage'; S.pre = [];
+      go('pick');
     },
-    ctab: t => { S.ctab = t; render(); },
+    ctab: t => { S.ctab = t; animDir = 'tab'; render(); },
     swap: k => {
       if (S.insNext || S.ctab !== 'next' || !ORDER.includes(k)) return;
       const sel = keys(swapDraft());
       S.swap = sel.includes(k) ? sel.filter(id => id !== k) : sel.concat(k);
       render();
     },
-    confirmSwap: () => {
+    toChangeCk: () => {
       const base = pNext(), draft = swapDraft();
-      if (S.insNext || S.ctab !== 'next' || !keys(draft).length || same(draft, base) || sum(draft) !== sum(base)) return;
-      S.next = same(draft, pNow()) ? null : draft;
-      S.insNext = true;
-      S.swap = null;
-      render();
+      if (S.insNext || !keys(draft).length || same(draft, base) || sum(draft) !== sum(base)) return;
+      S.cmode = 'swap'; S.draft = Object.assign({}, draft); S.pre = []; S.ret = 'coverage';
+      go('changeCk');
     },
-    swapPay: () => {
-      const was = pNext(), now = S.draft;
-      const nm = ks => ks.map(k => DIRS[k].gen).join(' и ');
-      S.swapMsg = 'С 1' + NB + 'января — страховка ' + nm(ORDER.filter(k => now[k] && !was[k])) + ' вместо ' + nm(ORDER.filter(k => was[k] && !now[k])) + '. Цена не' + NB + 'меняется';
-      ACT.pay();
+    changePay: () => {
+      const nx = Object.assign({}, S.draft);
+      S.next = same(nx, pNow()) ? null : nx; S.insNext = true; S.swap = null; S.sel = [];
+      if (S.cmode !== 'swap') S.gifts.may = S.pre.slice(0, gN(nx));
+      while (S.stack.length > 1 && ['changeCk', 'pick'].includes(S.stack[S.stack.length - 1].id)) S.stack.pop();
+      go('success', { kind: 'change' });
     },
     noop: () => {},
     toChange: () => ACT.toSwap()
@@ -1665,6 +1667,7 @@ const IMG = {
     const sc = SCREENS[cur.id](cur.p || {});
     const prev = screenEl.querySelector('.body');
     const keep = !animDir && prev ? prev.scrollTop : 0;
+    const pf = !animDir && screenEl.querySelector('.foot .btn'), pfT = pf ? pf.textContent : null;
     let html;
     if (sc.kind === 'raw') html = sc.html;
     else html = statusBar() + brow() + '<div class="sheet"><div class="grab"></div>' + head(sc.head) +
@@ -1673,6 +1676,11 @@ const IMG = {
     if (sc.after) sc.after();
     const b = screenEl.querySelector('.body');
     if (b && keep) b.scrollTop = keep;
+    if (!animDir || animDir === 'tab') {
+      if (fxTap) { const [a, g] = fxTap.split('|'); const el = [...screenEl.querySelectorAll('[data-act="' + a + '"]')].find(x => (x.dataset.arg || '') === g); if (el) el.classList.add('fx'); }
+      const nf = screenEl.querySelector('.foot .btn');
+      if (nf && pfT !== null && nf.textContent !== pfT) nf.classList.add('tick');
+    }
     animDir = '';
     renderPanel();
     renderMap();
@@ -1681,7 +1689,9 @@ const IMG = {
     const t = e.target.closest('[data-act]');
     if (!t || t.hasAttribute('disabled')) return;
     const fn = ACT[t.dataset.act];
+    fxTap = t.dataset.act + '|' + (t.dataset.arg || '');
     if (fn) fn(t.dataset.arg, t, e);
+    fxTap = null;
   });
   const preset = () => Object.assign({}, PRESETS[P.preset || 1]);
   const presetName = p => keys(p).map(k => DIRS[k].name + ' ' + p[k]).join(', ') + ' — ' + fmt(sum(p)) + ' · ' + giftW(gN(p));
@@ -1726,22 +1736,30 @@ const IMG = {
     'gift-ok': () => { keepOwn(); P.today = 'apr1'; S.gifts.may = DEF_GIFTS.slice(0, slots('may')); S.gtab = 'may'; open(AFTER.concat([F('gifts')]), 'giftOk'); },
     cabinet: () => { keepOwn(); open([F('vitrina')], 'cabinet'); },
     coverage: () => { keepOwn(); S.ctab = 'now'; S.swap = null; open(AFTER.slice(), 'coverage'); },
-    'cons-change': () => { keepOwn(); S.ctab = 'next'; S.swap = null; S.swapMsg = null; open(AFTER.slice(), 'coverage'); },
-    'swap-ck': () => { keepOwn(); S.cmode = 'change'; const k = ORDER.find(x => !pNext()[x]); S.draft = {}; keys(pNext()).forEach(x => S.draft[x] = 299); if (k) { delete S.draft[keys(pNext())[0]]; S.draft[k] = 299; } S.ret = 'coverage'; S.ctab = 'next'; open(AFTER.concat([F('coverage')]), 'swapCk'); },
+    'cons-change': () => { keepOwn(); S.ctab = 'next'; S.swap = null; open(AFTER.slice(), 'coverage'); },
+    'swap-ck': () => {
+      keepOwn(); const k = ORDER.find(x => !pNext()[x]); S.draft = Object.assign({}, pNext());
+      if (k) { delete S.draft[keys(pNext())[0]]; S.draft[k] = 299; }
+      S.cmode = 'swap'; S.pre = []; S.ret = 'coverage'; S.ctab = 'next'; S.swap = null; open(AFTER.concat([F('coverage')]), 'changeCk');
+    },
+    'grow-ck': () => {
+      keepOwn(); const k = ORDER.find(x => !pNext()[x]); if (!k) { S.policy = { cards: 299, phone: 299 }; S.next = null; applyGifts(); }
+      S.draft = Object.assign({}, pNext()); S.draft[ORDER.find(x => !pNext()[x])] = 299;
+      S.cmode = 'grow'; S.pre = DEF_GIFTS.slice(0, gN(S.draft)); S.ret = 'coverage'; S.ctab = 'next'; S.swap = null;
+      open(AFTER.concat([F('coverage'), F('pick')]), 'changeCk');
+    },
     'shrink-ck': () => {
       keepOwn();
       if (keys(pNext()).length < 2) { S.policy = { cards: 299, phone: 299 }; S.next = null; applyGifts(); }
-      if (!S.gifts.may.length) S.gifts.may = DEF_GIFTS.slice(0, slots('may'));
       S.cmode = 'shrink'; S.draft = Object.assign({}, pNext()); delete S.draft[keys(S.draft).pop()];
-      S.pre = S.gifts.may.slice(0, gN(S.draft)); S.ret = 'coverage'; S.ctab = 'next'; S.swap = null; S.swapMsg = null;
-      open(AFTER.concat([F('coverage')]), 'shrink');
+      S.pre = DEF_GIFTS.slice(0, gN(S.draft)); S.ret = 'coverage'; S.ctab = 'next'; S.swap = null;
+      open(AFTER.concat([F('coverage'), F('pick')]), 'changeCk');
     },
     'ck-change': () => { keepOwn(); S.cmode = 'change'; S.draft = sampleChange(); S.ret = null; S.acc = accDefault(); open(AFTER.concat([F('constructor')]), 'checkout'); },
     'ok-change': () => {
       keepOwn(); const was = pNow(), miss = ORDER.find(k => !was[k]), first = keys(was)[0];
       const d = Object.assign({}, was); if (miss) { delete d[first]; d[miss] = 299; }
-      S.next = miss ? d : null; S.ret = 'coverage';
-      S.swapMsg = miss ? 'С 1' + NB + 'января — страховка ' + DIRS[miss].gen + ' вместо ' + DIRS[first].gen + '. Цена не' + NB + 'меняется' : null;
+      S.next = miss ? d : null; S.insNext = true; S.ret = 'coverage';
       open(AFTER.concat([F('coverage')]), 'success', { kind: 'change' });
     }
   };
@@ -1765,7 +1783,8 @@ const IMG = {
     ['coverage', 'Что застраховано'],
     ['cons-change', 'Изменение покрытия'],
     ['swap-ck', 'Подтверждение замены'],
-    ['shrink-ck', 'Уменьшение покрытия'],
+    ['grow-ck', 'Подтверждение «+»'],
+    ['shrink-ck', 'Подтверждение «−»'],
     ['ok-change', 'Изменения сохранены']
   ];
   function mapNow() {
@@ -1777,8 +1796,7 @@ const IMG = {
     if (id === 'pick') return 'pick-buy';
     if (id === 'giftInfo') return 'gift-info';
     if (id === 'checkout') return ch ? 'ck-change' : 'ck-buy';
-    if (id === 'swapCk') return 'swap-ck';
-    if (id === 'shrink') return 'shrink-ck';
+    if (id === 'changeCk') return S.cmode === 'swap' ? 'swap-ck' : S.cmode === 'grow' ? 'grow-ck' : 'shrink-ck';
     if (id === 'faqA') return 'faq-a';
     if (id === 'success') return cur.p.kind === 'change' ? 'ok-change' : 'ok-buy';
     return id;
