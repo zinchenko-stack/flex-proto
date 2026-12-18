@@ -303,9 +303,9 @@ img { display: block; }
 .lnd-b-img { height: 108px; display: flex; align-items: flex-end; justify-content: flex-end; }
 .lnd-b-img span { position: relative; height: 78px; overflow: hidden; flex: none; }
 .lnd-b-img img { position: absolute; top: 0; max-width: none; }
-.lnd-b.wide { grid-column: span 2; display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-.lnd-b.wide .m14 { flex: 1; padding: 0; }
-.lnd-b.wide > img { width: 80px; height: 80px; flex: none; object-fit: cover; }
+.lnd-b.wide { grid-column: span 2; display: flex; align-items: flex-start; justify-content: space-between; }
+.lnd-b.wide .m14 { flex: 1; }
+.lnd-b.wide > img { align-self: flex-end; height: 78px; width: auto; margin: 14px -14px 0 0; flex: none; } 
 .lnd-gifts { display: flex; gap: 6px; padding: 0 20px 12px; overflow-x: auto; scrollbar-width: none; }
 .lnd-gifts::-webkit-scrollbar { display: none; }
 .lnd-g { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -343,6 +343,9 @@ img { display: block; }
 .gi-par { padding-bottom: 32px; }
 .gc-cb { position: relative; display: grid; place-items: center; width: 48px; height: 48px; margin: -12px; padding: 0; flex: none; }
 .gc-cb[disabled] { cursor: default; }
+.gc-cb:active:not([disabled]) { opacity: 1; } 
+.gc-cb:focus { outline: none; }
+.gc-cb { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .mtabs { display: flex; gap: 8px; padding: 12px 20px; }
 .mtabs .tag { min-width: 60px; padding: 0 12px; background: rgba(38,55,88,.06); color: var(--text); }
 .mtabs .tag.on { background: #212124; color: rgba(255,255,255,.94); }
@@ -511,7 +514,7 @@ img { display: block; }
 .lk-logo { flex: none; width: 56px; height: 56px; -webkit-mask: var(--squircle) center/56px 56px no-repeat; mask: var(--squircle) center/56px 56px no-repeat; }
 .lk-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lk-btn { display: block; margin: 16px 20px 20px; width: calc(100% - 40px); height: 48px; border-radius: 24px; background: #212124; color: rgba(255,255,255,.94); font: 500 16px/20px var(--sf); text-align: center; }
-.lk-tl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 20px; }
+.lk-tl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 12px; } 
 .lk-t { position: relative; min-height: 166px; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border-radius: 24px; overflow: hidden; text-align: left; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.04), 0 4px 40px 8px rgba(0,0,0,.02); }
 .lk-t .tt { position: relative; font: 510 18px/24px var(--sf); letter-spacing: -.12px; color: var(--text); }
 .lk-t .ss { position: relative; margin-top: 2px; font: 400 14px/20px var(--sf); letter-spacing: -.08px; color: var(--text2); }
@@ -559,7 +562,7 @@ img { display: block; }
 .ct .s + .s { margin-top: 2px; }
 .ct.wide { margin: 20px 20px 0; gap: 32px; }
 .gempty img.off { filter: grayscale(1); opacity: .45; }
-.cab-more { padding: 20px 20px 0; }
+.cab-more { padding: 0 20px 20px; }
 .utp { padding: 8px 20px 0; display: flex; flex-direction: column; }
 .utp-r { display: flex; gap: 12px; align-items: center; }
 .utp-r img { width: 40px; height: 40px; flex: none; object-fit: contain; }
@@ -1521,8 +1524,8 @@ const IMG = {
         '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1">АльфаСтрахование</div><div class="s2">Действует до 31.01.2027</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
         '<button class="lk-btn">У меня страховой случай</button>' +
         '<div class="lk-tl">' + insTile + giftTile + '</div>' +
-        (P.cabBan && canChange() && canGrow(nx) ? '<div class="cab-more">' + moreGifts('cabinet') + '</div>' : '') +
         '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— ' + fmt(sum(nx)) + '</div><div class="dd">Ближайший платёж</div></div>' +
+        (P.cabBan && canChange() && canGrow(nx) ? '<div class="cab-more">' + moreGifts('cabinet') + '</div>' : '') +
         '<div class="lk-ls">' + li(LK_DOC, 'КИД и' + NB + 'Полис-оферта') + li(LK_DOC, 'Поручение на' + NB + 'перевод') + li(LK_DOC, 'Условия страхования') + '</div>' +
         '<div class="lk-ls">' + li(LK_Q, 'Частые вопросы') + '</div>'
     };
