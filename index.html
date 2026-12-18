@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Гибкая страховка — прототип v11</title>
+<title>Гибкая страховка — прототип v11.1</title>
 <style>
 :root {
   --squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 0C28.68 0 32.57.33 35.68.78 41.78 1.65 46.35 6.22 47.22 12.32 47.67 15.43 48 19.32 48 24S47.67 32.57 47.22 35.68C46.35 41.78 41.78 46.35 35.68 47.22 32.57 47.67 28.68 48 24 48S15.43 47.67 12.32 47.22C6.22 46.35 1.65 41.78.78 35.68.33 32.57 0 28.68 0 24S.33 15.43.78 12.32C1.65 6.22 6.22 1.65 12.32.78 15.43.33 19.32 0 24 0Z'/%3E%3C/svg%3E");
@@ -266,7 +266,7 @@ img { display: block; }
 .prod > img { width: 64px; height: 64px; flex: none; object-fit: contain; }
 .minitag { display: inline-flex; gap: 4px; align-items: center; margin-top: 12px; padding: 4px 8px 4px 6px; border-radius: 16px; background: var(--t100); }
 .minitag svg { width: 16px; height: 16px; }
-.fx { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.02); }
+.pol.fx, .prod.fx { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.02); } 
 .pol.fx { min-height: 0; gap: 8px; }
 .pol.fx .ptx { min-width: 0; }
 .pol.fx .fx-c { padding-top: 4px; font: 400 14px/20px var(--sf); letter-spacing: -.08px; color: var(--text); white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
@@ -721,6 +721,23 @@ img { display: block; }
 .shr-ic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shr-d { margin-bottom: 16px; font: 400 13px/18px var(--sf); color: var(--text2); }
 .shr-d u { text-underline-offset: 2px; }
+.lk-comp { white-space: nowrap; overflow: hidden; }
+.lk-comp.fade { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.body.fwd .lk-t .ics > span { animation: ic-in .38s cubic-bezier(.2,.8,.2,1) both; }
+.body.fwd .lk-t .ics > span:nth-child(2) { animation-delay: .05s; }
+.body.fwd .lk-t .ics > span:nth-child(3) { animation-delay: .1s; }
+@keyframes ic-in { from { opacity: 0; transform: translateX(-10px) scale(.8); } }
+.lk-t .ics > span.new, .body.fwd .lk-t .ics > span.new { animation: ic-new .5s cubic-bezier(.3,1.5,.5,1) .3s both; }
+@keyframes ic-new { from { opacity: 0; transform: scale(.3); } }
+.lk-t .ics > span.gone, .body.fwd .lk-t .ics > span.gone { animation: ic-gone .38s ease-in .2s forwards; }
+@keyframes ic-gone { to { opacity: 0; transform: scale(.3); width: 0; margin-left: -12px; border-width: 0; } }
+.btn.got { animation: got .38s cubic-bezier(.3,1.5,.5,1); }
+@keyframes got { 40% { transform: scale(1.035); } }
+.mph { position: absolute; overflow: hidden; will-change: left, top, width, height, opacity; }
+.btn.pk-prog { position: relative; overflow: hidden; }
+.pk-prog .prog { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(38,55,88,.07); }
+.pk-prog span { position: relative; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
@@ -1018,7 +1035,8 @@ const IMG = {
     const changed = ORDER.filter(k => from[k] && to[k] && from[k] !== to[k]);
     return { added: added, removed: removed, changed: changed, any: added.length + removed.length + changed.length > 0 };
   }
-  let animDir = '', fxTap = null;
+  let animDir = '', fxTap = null, flyFrom = null, flipSrc = null;
+  const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function go(id, p) { S.stack.push({ id: id, p: p || {} }); animDir = 'fwd'; render(); }
   function replace(id, p) { S.stack[S.stack.length - 1] = { id: id, p: p || {} }; animDir = 'fwd'; render(); }
   function back() { if (S.stack.length > 1) { S.stack.pop(); animDir = 'bck'; render(); } }
@@ -1350,7 +1368,7 @@ const IMG = {
     return {
       head: { title: '' },
       body: '<div class="okc-wrap"><div class="okc-ic">' + im('alfa') + '</div><div class="okc"><div class="okc-t">' + title + '</div><div class="okc-s">' + text + '</div></div></div>',
-      foot: foot
+      foot: foot,
     };
   };
   const CB_DONE = '<svg viewBox="0 0 20 20"><rect width="20" height="20" rx="4" fill="#e7e8ec"/><path d="M15 7.5L8.5 14L5 10.5L6.5 9L8.5 11L13.5 6L15 7.5Z" fill="#8f909a"/></svg>';
@@ -1368,6 +1386,8 @@ const IMG = {
       '<span class="pk-q" data-act="giftInfo" data-arg="' + g.id + '">' + SVG.q24 + '</span>' +
       '<span class="cb' + (on ? ' on' : '') + '">' + (on ? SVG.check20 : '<i></i>') + '</span></div>';
   }
+  let pickPrev = 0;
+  const pickPct = (c, n) => n ? Math.round(Math.min(c, n) / n * 100) : 0;
   SCREENS.pick = () => {
     const n = gN(S.draft), ch = S.pre;
     const row = g => {
@@ -1381,7 +1401,12 @@ const IMG = {
       head: { title: 'Выберите подарки' },
       body: '<div class="gc-grid">' + GIFTS.map(g => gCard(g, ch.includes(g.id) ? 'on' : ch.length >= n ? 'dim' : 'off', 'prePick')).join('') + '</div>',
       footCls: 'f20',
-      foot: ch.length !== n ? '<button class="btn off" disabled>Выбрано ' + Math.min(ch.length, n) + ' из' + NB + n + '</button>' : btn('Подтвердить', 'preNext')
+      foot: ch.length !== n ? '<button class="btn off pk-prog" disabled><i class="prog" style="width:' + pickPct(ch.length, n) + '%"></i><span>Выбрано ' + Math.min(ch.length, n) + ' из' + NB + n + '</span></button>' : btn('Подтвердить', 'preNext'),
+      after: () => {
+        const el = screenEl.querySelector('.pk-prog .prog'), to = pickPct(ch.length, n), from = animDir ? 0 : pickPrev;
+        if (el && !RM && from !== to) el.animate([{ width: from + '%' }, { width: to + '%' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        pickPrev = to;
+      }
     };
   };
   const GINFO = {
@@ -1427,7 +1452,11 @@ const IMG = {
           (Array.isArray(s[1]) ? '<div class="px">' + s[1].map(x => '<div class="dash gi-li"><span>' + x + '</span></div>').join('') + '</div>'
             : '<div class="px gi-par"><div class="r16">' + s[1] + '</div></div>')).join('') +
         '<div style="height:20px"></div>',
-      foot: p.own ? btn(how.tel ? 'Позвонить' : 'Перейти на' + NB + 'сайт', 'noop') : ''
+      foot: p.own ? btn(how.tel ? 'Позвонить' : 'Перейти на' + NB + 'сайт', 'noop') : '',
+      after: () => {
+        const f = flipSrc, hero = screenEl.querySelector('.gi-hero'); flipSrc = null;
+        if (f && hero && animDir === 'fwd') morph(f, hero);
+      }
     };
   };
   SCREENS.gifts = () => {
@@ -1505,13 +1534,23 @@ const IMG = {
     screenEl.appendChild(box);
     setTimeout(() => box.remove(), 2200);
   }
+  const LK_TINT = { cards: '#fedfef', phone: '#e8efff', health: '#ffefd9', law: '#e1d9ff', checkup: '#fedfef' };
+  const LK_IMG = { cards: 'lk_cards', health: 'lk_health' };
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  let cab = { ins: null, gifts: null, pay: null, today: null };
+  const dirIc = (k, cls) => '<span class="i-' + k + (cls ? ' ' + cls : '') + '" style="background:' + (LK_TINT[k] || 'var(--n100)') + '">' + im(LK_IMG[k] || DIRS[k].img) + '</span>';
+  const giftIc = (id, cls) => { const g = GIFT(id); return '<span class="i-' + id + (cls ? ' ' + cls : '') + '" style="background:' + (LK_TINT[id] || g.tint) + '">' + im(g.gimg) + '</span>'; };
+  const icRow = (list, prev, mk) => '<div class="ics">' + list.map(k => mk(k, prev && !prev.includes(k) ? 'new' : '')).join('') +
+    (prev ? prev.filter(k => !list.includes(k)).map(k => mk(k, 'gone')).join('') : '') + '</div>';
+  function roll(el, from, to) {
+    const t0 = performance.now(), D = 700;
+    const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = fmt(from); requestAnimationFrame(step);
+  }
   SCREENS.cabinet = () => {
     const p = pNow(), nx = pNext(), nxt = renewed(), gm = nxt ? 'may' : 'apr', mon = nxt ? 'январь' : 'декабрь', monIn = nxt ? 'январе' : 'декабре';
-    const icons = arr => '<div class="ics">' + arr.join('') + '</div>';
-    const LK_TINT = { cards: '#fedfef', phone: '#e8efff', health: '#ffefd9', law: '#e1d9ff', checkup: '#fedfef' };
-    const LK_IMG = { cards: 'lk_cards', health: 'lk_health' };
-    const insIcons = icons(keys(nxt ? nx : p).map(k => '<span class="i-' + k + '" style="background:' + (LK_TINT[k] || 'var(--n100)') + '">' + im(LK_IMG[k] || DIRS[k].img) + '</span>'));
-    const gch = S.gifts[gm], giftIcons = icons(gch.map(id => { const g = GIFT(id); return '<span class="i-' + id + '" style="background:' + (LK_TINT[id] || g.tint) + '">' + im(g.gimg) + '</span>'; }));
+    const insList = keys(nxt ? nx : p), gch = S.gifts[gm].slice();
+    const insIcons = icRow(insList, cab.ins, dirIc), giftIcons = icRow(gch, cab.gifts, giftIc);
     const tile = (cls, act, arg, title, sub, bottom) => '<button class="lk-t' + cls + '" data-act="' + act + '" data-arg="' + arg + '">' +
       '<div><div class="tt">' + title + '</div><div class="ss">' + sub + '</div></div>' + bottom + '</button>';
     const insDone = !nxt || S.insNext, giftDone = free(gm) === 0;
@@ -1520,16 +1559,24 @@ const IMG = {
     const giftTile = giftDone ? tile('', 'toGifts', gm, 'Подарки', 'В' + NB + monIn, giftIcons)
       : tile(' gft', 'toGifts', gm, 'Выберите<br>подарки', 'На' + NB + mon, '<div class="art">' + im('lk_gift') + '</div>');
     const li = (icon, t) => '<div class="lk-li">' + icon + '<span>' + t + '</span></div>';
+    const pay = sum(nx);
     return {
       head: { title: '', backIcon: 'arrowL' },
       body:
-        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1">АльфаСтрахование</div><div class="s2">Действует до 31.01.2027</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
+        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1 lk-comp">' + cap(keys(p).map((k, i) => i ? DIRS[k].name.toLowerCase() : DIRS[k].name).join(', ')) + '</div><div class="s2">Действует до 31.01.2027</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
         '<button class="lk-btn">У меня страховой случай</button>' +
         '<div class="lk-tl">' + insTile + giftTile + '</div>' +
-        '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— ' + fmt(sum(nx)) + '</div><div class="dd">Ближайший платёж</div></div>' +
+        '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— <span class="lk-amt">' + fmt(pay) + '</span></div><div class="dd">Ближайший платёж</div></div>' +
         (P.cabBan && canChange() && canGrow(nx) ? '<div class="cab-more">' + moreGifts('cabinet') + '</div>' : '') +
         '<div class="lk-ls">' + li(LK_DOC, 'КИД и' + NB + 'Полис-оферта') + li(LK_DOC, 'Поручение на' + NB + 'перевод') + li(LK_DOC, 'Условия страхования') + '</div>' +
-        '<div class="lk-ls">' + li(LK_Q, 'Частые вопросы') + '</div>'
+        '<div class="lk-ls">' + li(LK_Q, 'Частые вопросы') + '</div>',
+      after: () => {
+        const cm = screenEl.querySelector('.lk-comp');
+        if (cm) cm.classList.toggle('fade', cm.scrollWidth > cm.clientWidth + 1);
+        const amt = screenEl.querySelector('.lk-amt');
+        if (amt && cab.pay != null && cab.pay !== pay && !RM) roll(amt, cab.pay, pay);
+        cab = { ins: insList, gifts: gch, pay: pay, today: P.today };
+      }
     };
   };
   SCREENS.coverage = () => {
@@ -1628,7 +1675,14 @@ const IMG = {
       if (!S.draft[k]) S.draft[k] = S.lv[k];
       backTo('constructor');
     },
-    tgl: k => { if (S.draft[k]) delete S.draft[k]; else S.draft[k] = S.lv[k]; render(); },
+    tgl: k => {
+      if (S.draft[k]) delete S.draft[k];
+      else {
+        S.draft[k] = S.lv[k];
+        flyFrom = true;
+      }
+      render();
+    },
     clv: a => { const x = a.split(':'); S.draft[x[0]] = +x[1]; S.lv[x[0]] = +x[1]; render(); },
     toCheckout: () => { if (S.cmode === 'buy') { if (S.stack.some(x => x.id === 'pick')) backTo('pick'); else go('pick'); } else { S.acc = accDefault(); go('checkout'); } },
     prePick: id => { const i = S.pre.indexOf(id); if (i >= 0) S.pre.splice(i, 1); else if (S.pre.length < gN(S.draft)) S.pre.push(id); render(); },
@@ -1694,6 +1748,24 @@ const IMG = {
     toChange: () => ACT.toSwap()
   };
   const screenEl = document.getElementById('screen');
+  function loc(r) {
+    const b = screenEl.getBoundingClientRect(), k = b.width / (screenEl.offsetWidth || b.width) || 1;
+    return { x: (r.left - b.left) / k, y: (r.top - b.top) / k, w: r.width / k, h: r.height / k };
+  }
+  function layer() { const box = document.createElement('div'); box.className = 'cf'; screenEl.appendChild(box); return box; }
+  function morph(f, hero) {
+    const body = screenEl.querySelector('.body');
+    if (body) { body.classList.remove('fwd'); body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 140, easing: 'ease-out', fill: 'both' }); }
+    const a = loc(f.r), b = loc(hero.getBoundingClientRect()), box = layer();
+    const w = document.createElement('div'); w.className = 'mph'; w.innerHTML = f.html; w.style.borderRadius = f.radius; w.style.background = f.bg;
+    const root = w.firstElementChild; if (root) { root.style.width = '100%'; root.style.height = '100%'; root.style.margin = '0'; root.style.boxShadow = 'none'; root.style.animation = 'none'; }
+    box.appendChild(w);
+    w.animate([
+      { left: a.x + 'px', top: a.y + 'px', width: a.w + 'px', height: a.h + 'px', opacity: 1 },
+      { offset: .55, opacity: 1 },
+      { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', opacity: 0 }
+    ], { duration: 440, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }).onfinish = () => box.remove();
+  }
   function render() {
     const cur = S.stack[S.stack.length - 1];
     const sc = SCREENS[cur.id](cur.p || {});
@@ -1713,6 +1785,7 @@ const IMG = {
       const nf = screenEl.querySelector('.foot .btn');
       if (nf && pfT !== null && nf.textContent !== pfT) nf.classList.add('tick');
     }
+    if (flyFrom) { const fb = screenEl.querySelector('.foot .btn'); if (fb && !RM) fb.classList.add('got'); flyFrom = null; }
     animDir = '';
     renderPanel();
     renderMap();
@@ -1722,6 +1795,11 @@ const IMG = {
     if (!t || t.hasAttribute('disabled')) return;
     const fn = ACT[t.dataset.act];
     fxTap = t.dataset.act + '|' + (t.dataset.arg || '');
+    flipSrc = null;
+    if (t.dataset.act === 'giftInfo' && !RM) {
+      const r = t.getBoundingClientRect(), cs = getComputedStyle(t);
+      if (r.width > 60) flipSrc = { r: r, html: t.outerHTML, radius: cs.borderRadius, bg: cs.backgroundColor };
+    }
     if (fn) fn(t.dataset.arg, t, e);
     fxTap = null;
   });
