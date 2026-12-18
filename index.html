@@ -1016,7 +1016,7 @@ const IMG = {
   const renewed = () => P.today === 'apr1';
   const crmBanner = () => P.entry === 'crm' && P.crmv === 'banner';
   const NEXT_PAY = () => '1' + NB + 'января';
-  const STATUS = () => renewed() ? 'Действует, до 31' + NB + 'декабря бесплатно' : 'Начнёт действовать 8' + NB + 'декабря';
+  const STATUS = () => renewed() ? 'Действует до 31.01.2027' : 'Действует с 08.12.2026';
   const pNow = () => S.policy || {};
   const pNext = () => S.next || S.policy || {};
   const slots = m => m === 'apr' ? gN(pNow()) : gN(pNext());
@@ -1088,7 +1088,7 @@ const IMG = {
     if (p) {
       const fa = 0, fm = renewed() ? free('may') : 0;
       const comp = keys(p).map(k => DIRS[k].name).join(', ');
-      const top = '<div class="ptx"><div class="m16">Гибкая страховка</div><div class="fx-c">' + comp + '</div><div class="fx-s">' + (renewed() ? 'Действует до 31.01.2027' : 'Начнёт действовать 8' + NB + 'декабря') + '</div></div><span class="fx-im">' + im('vit_shield') + '</span>';
+      const top = '<div class="ptx"><div class="m16">Гибкая страховка</div><div class="fx-c">' + comp + '</div><div class="fx-s">' + STATUS() + '</div></div><span class="fx-im">' + im('vit_shield') + '</span>';
       mine = '<div class="card pol fx" data-act="go" data-arg="cabinet">' + top + '</div>';
     }
     const promo = crmBanner() && !p
@@ -1340,7 +1340,7 @@ const IMG = {
     const cond = keys(d).map(k => dl('Покрытие ' + DIRS[k].gen, COV[k] || [])).join('') +
       (change ? '' : kv('Когда будет действовать', resize ? CH().d : '8' + NB + 'декабря — 31' + NB + 'января'));
     return {
-      head: { title: 'Подтверждение', sub: change ? 'Изменение покрытия' : 'Гибкая страховка' },
+      head: { title: change ? 'Подтверждение' : 'Подтверждение оплаты', sub: change ? 'Изменение покрытия' : 'Гибкая страховка' },
       body: '<div class="ck">' +
         (!change && !resize ? '<div class="ck-coach"><span class="fc">' + im('ck_face') + '</span><div class="bb">Бесплатно до конца декабря</div></div>' : '') +
         '<div class="card acc' + (S.acc.cost ? ' open' : '') + '">' + accHead('cost', ic('rub'), change ? fmt(n) + ' в месяц' : fmt(n), costS) + (S.acc.cost ? '<div class="acc-b">' + lines + benefit + gifts + '</div>' : '') + '</div>' +
@@ -1563,7 +1563,7 @@ const IMG = {
     return {
       head: { title: '', backIcon: 'arrowL' },
       body:
-        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1 lk-comp">' + cap(keys(p).map((k, i) => i ? DIRS[k].name.toLowerCase() : DIRS[k].name).join(', ')) + '</div><div class="s2">Действует до 31.01.2027</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
+        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1 lk-comp">' + cap(keys(p).map((k, i) => i ? DIRS[k].name.toLowerCase() : DIRS[k].name).join(', ')) + '</div><div class="s2">' + STATUS() + '</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
         '<button class="lk-btn">У меня страховой случай</button>' +
         '<div class="lk-tl">' + insTile + giftTile + '</div>' +
         '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— <span class="lk-amt">' + fmt(pay) + '</span></div><div class="dd">Ближайший платёж</div></div>' +
