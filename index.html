@@ -721,8 +721,6 @@ img { display: block; }
 .shr-ic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shr-d { margin-bottom: 16px; font: 400 13px/18px var(--sf); color: var(--text2); }
 .shr-d u { text-underline-offset: 2px; }
-.lk-comp { white-space: nowrap; overflow: hidden; }
-.lk-comp.fade { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
 .body.fwd .lk-t .ics > span { animation: ic-in .38s cubic-bezier(.2,.8,.2,1) both; }
 .body.fwd .lk-t .ics > span:nth-child(2) { animation-delay: .05s; }
 .body.fwd .lk-t .ics > span:nth-child(3) { animation-delay: .1s; }
@@ -1536,7 +1534,6 @@ const IMG = {
   }
   const LK_TINT = { cards: '#fedfef', phone: '#e8efff', health: '#ffefd9', law: '#e1d9ff', checkup: '#fedfef' };
   const LK_IMG = { cards: 'lk_cards', health: 'lk_health' };
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   let cab = { ins: null, gifts: null, pay: null, today: null };
   const dirIc = (k, cls) => '<span class="i-' + k + (cls ? ' ' + cls : '') + '" style="background:' + (LK_TINT[k] || 'var(--n100)') + '">' + im(LK_IMG[k] || DIRS[k].img) + '</span>';
   const giftIc = (id, cls) => { const g = GIFT(id); return '<span class="i-' + id + (cls ? ' ' + cls : '') + '" style="background:' + (LK_TINT[id] || g.tint) + '">' + im(g.gimg) + '</span>'; };
@@ -1563,7 +1560,7 @@ const IMG = {
     return {
       head: { title: '', backIcon: 'arrowL' },
       body:
-        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1 lk-comp">' + cap(keys(p).map((k, i) => i ? DIRS[k].name.toLowerCase() : DIRS[k].name).join(', ')) + '</div><div class="s2">' + STATUS() + '</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
+        '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1">АльфаСтрахование</div><div class="s2">' + STATUS() + '</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
         '<button class="lk-btn">У меня страховой случай</button>' +
         '<div class="lk-tl">' + insTile + giftTile + '</div>' +
         '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— <span class="lk-amt">' + fmt(pay) + '</span></div><div class="dd">Ближайший платёж</div></div>' +
@@ -1571,8 +1568,6 @@ const IMG = {
         '<div class="lk-ls">' + li(LK_DOC, 'КИД и' + NB + 'Полис-оферта') + li(LK_DOC, 'Поручение на' + NB + 'перевод') + li(LK_DOC, 'Условия страхования') + '</div>' +
         '<div class="lk-ls">' + li(LK_Q, 'Частые вопросы') + '</div>',
       after: () => {
-        const cm = screenEl.querySelector('.lk-comp');
-        if (cm) cm.classList.toggle('fade', cm.scrollWidth > cm.clientWidth + 1);
         const amt = screenEl.querySelector('.lk-amt');
         if (amt && cab.pay != null && cab.pay !== pay && !RM) roll(amt, cab.pay, pay);
         cab = { ins: insList, gifts: gch, pay: pay, today: P.today };
@@ -1614,7 +1609,7 @@ const IMG = {
     const wk = (c, t, s, b, img, act) => '<div class="wk ' + c + '"><span class="wk-bg">' + img + '</span><div class="wk-tx"><div class="wk-t">' + t + '</div><div class="wk-s">' + s + '</div></div>' +
       '<button class="wk-b"' + (act ? ' data-act="' + act + '"' : '') + '>' + b + '</button></div>';
     const cards = wk('c1', 'Выберите<br>категории', 'На' + NB + 'январь', 'Выбрать', im('vg_monster')) +
-      (S.policy ? wk('c2', 'Выберите подарки', 'За гибкую страховку', 'Выбрать', im('vg_gift'), 'vgGifts') : '') +
+      (S.policy ? wk('c2', 'Выберите подарки', 'За страховку', 'Выбрать', im('vg_gift'), 'vgGifts') : '') +
       wk('c3', 'Кэшбэк 100%', 'Во' + NB + '«Вкусно —<br>и' + NB + 'точка»', 'Забрать', im('vg_c3a', 'a') + im('vg_c3b', 'b'));
     return {
       kind: 'raw',
