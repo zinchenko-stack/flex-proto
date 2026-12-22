@@ -744,9 +744,6 @@ img { display: block; }
 .btn.got { animation: got .38s cubic-bezier(.3,1.5,.5,1); }
 @keyframes got { 40% { transform: scale(1.035); } }
 .mph { position: absolute; overflow: hidden; will-change: left, top, width, height, opacity; }
-.btn.ln { position: relative; overflow: hidden; isolation: isolate; }
-.ln-s { position: absolute; left: 0; top: 0; pointer-events: none; }
-.ln-g { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font-style: normal; background: var(--dark); color: var(--text-inv); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -1415,28 +1412,6 @@ const IMG = {
       '<span class="pk-q" data-act="giftInfo" data-arg="' + g.id + '">' + SVG.q24 + '</span>' +
       '<span class="cb' + (on ? ' on' : '') + '">' + (on ? SVG.check20 : '<i></i>') + '</span></div>';
   }
-  let lineWas = 0;
-  function pickLine(c, n, fresh) {
-    const b = screenEl.querySelector('.foot .btn'), to = n ? Math.min(1, c / n) : 0, from = fresh ? to : lineWas;
-    lineWas = to;
-    if (!b || (to === 1 && (from === 1 || RM)) || (!to && !from)) return;
-    const w = b.clientWidth, h = b.clientHeight, r = h / 2 - 1, off = v => 100 - v * 100;
-    b.classList.add('ln');
-    b.insertAdjacentHTML('beforeend', '<svg class="ln-s" width="' + w + '" height="' + h + '" fill="none">' +
-      '<path pathLength="100" stroke="#212124" stroke-width="2" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="' + off(to) + '" d="M' + w / 2 + ' 1H' + (w - r - 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + 2 * r + 'H' + (r + 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + -2 * r + 'Z"/></svg>');
-    const svg = b.lastElementChild, path = svg.lastElementChild;
-    if (!to) svg.style.opacity = 0;
-    if (RM || from === to) return;
-    path.animate([{ strokeDashoffset: off(from) }, { strokeDashoffset: off(to) }], { duration: 260, easing: 'cubic-bezier(.4,0,.1,1)' });
-    if (!to) svg.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 260 });
-    if (to < 1) return;
-    const G = 'rgb(237,238,240)', M = 'rgba(5,8,29,.38)', T = 500;
-    svg.style.opacity = 0;
-    svg.animate([{ opacity: 1 }, { opacity: 1 }], { duration: T });
-    b.animate([{ backgroundColor: G, color: M }, { backgroundColor: G, color: M }], { duration: T });
-    const sh = document.createElement('i'); sh.className = 'ln-g'; sh.setAttribute('aria-hidden', 'true'); sh.textContent = b.textContent; b.appendChild(sh);
-    sh.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: T - 220, delay: 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }).onfinish = () => sh.remove();
-  }
   const pickBtn = (c, n) => '<button class="btn off" disabled><span>Выбрано ' + Math.min(c, n) + ' из' + NB + n + '</span></button>';
   SCREENS.pick = () => {
     const n = gN(S.draft);
@@ -1453,8 +1428,7 @@ const IMG = {
       head: { title: 'Выберите подарки' },
       body: '<div class="gc-grid">' + GIFTS.map(g => gCard(g, ch.includes(g.id) ? 'on' : ch.length >= n ? 'dim' : 'off', 'prePick')).join('') + '</div>',
       footCls: 'f20',
-      foot: ch.length !== n ? pickBtn(ch.length, n) : btn('Подтвердить', 'preNext'),
-      after: () => pickLine(ch.length, n, !!animDir)
+      foot: ch.length !== n ? pickBtn(ch.length, n) : btn('Подтвердить', 'preNext')
     };
   };
   const GINFO = {
@@ -1517,7 +1491,7 @@ const IMG = {
     const tabs = '<div class="mtabs">' + [['apr', 'Текущий месяц'], ['may', 'Следующий месяц']].map(t => '<button class="tag' + (m === t[0] ? ' on' : '') + '" data-act="gtab" data-arg="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
     const wait = m === 'may' && !renewed(), grow = false;
     const more = grow && !wait ? '<div class="px" style="padding-top:24px">' + moreGifts('gifts') + '</div>' : '';
-    let body = tabs + more, foot = '', pickMode = false, line = null;
+    let body = tabs + more, foot = '', pickMode = false;
     if (m === 'arch') {
       body += '<div class="gempty">' + im('giftbox', 'off') + '<div class="h20">Пока пусто</div><div class="r16 sec">Здесь будут подарки прошлых месяцев</div></div>';
     } else if (m === 'may' && !renewed()) {
@@ -1531,13 +1505,12 @@ const IMG = {
         const st = g => chosen.includes(g.id) ? 'done' : S.sel.includes(g.id) ? 'on' : left <= 0 ? 'dim' : 'off';
         body += '<div class="gc-grid">' + GIFTS.map(g => gCard(g, st(g), 'pick')).join('') + '</div>'; pickMode = true;
         foot = left > 0 ? pickBtn(chosen.length + S.sel.length, n) : btn('Подтвердить', 'confirmGifts');
-        line = () => pickLine(chosen.length + S.sel.length, n, !!animDir);
       } else {
         if (m === 'apr') body += cvCoach('Успейте использовать до' + NB + 'конца декабря');
         body += '<div class="gc-grid">' + chosen.map(id => gCard(GIFT(id), 'done', '', id + (m === 'apr' ? ':own' : ''))).join('') + '</div>';
       }
     }
-    return { head: { title: pickMode ? 'Выберите подарки' : 'Подарки' }, body: body, foot: foot, footCls: pickMode ? 'f20' : '', after: line };
+    return { head: { title: pickMode ? 'Выберите подарки' : 'Подарки' }, body: body, foot: foot, footCls: pickMode ? 'f20' : '' };
   };
   const ctile = (l, v, s1, s2, o) => {
     o = o || {};
@@ -1841,7 +1814,7 @@ const IMG = {
     const sc = SCREENS[cur.id](cur.p || {});
     const prev = screenEl.querySelector('.body');
     const keep = !animDir && prev ? prev.scrollTop : 0;
-    const pf = !animDir && screenEl.querySelector('.foot .btn'), pfT = pf ? pf.textContent : null, pfOff = !!pf && pf.classList.contains('off');
+    const pf = !animDir && screenEl.querySelector('.foot .btn'), pfT = pf ? pf.textContent : null;
     let html;
     if (sc.kind === 'raw') html = sc.html;
     else html = statusBar() + brow() + '<div class="sheet"><div class="grab"></div>' + head(sc.head) +
@@ -1854,7 +1827,6 @@ const IMG = {
       if (fxTap) { const [a, g] = fxTap.split('|'); const el = [...screenEl.querySelectorAll('[data-act="' + a + '"]')].find(x => (x.dataset.arg || '') === g); if (el) el.classList.add('fx'); }
       const nf = screenEl.querySelector('.foot .btn');
       if (nf && pfT !== null && nf.textContent !== pfT) nf.classList.add('tick');
-      if (nf && !RM && pfOff && !nf.classList.contains('ln') && !nf.classList.contains('off')) nf.animate([{ backgroundColor: 'rgba(38,55,88,.06)' }, { backgroundColor: getComputedStyle(nf).backgroundColor }], { duration: 260, easing: 'ease-out' });
     }
     if (flyFrom) { const fb = screenEl.querySelector('.foot .btn'); if (fb && !RM) fb.classList.add('got'); flyFrom = null; }
     animDir = '';
