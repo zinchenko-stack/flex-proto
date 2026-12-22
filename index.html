@@ -510,9 +510,9 @@ img { display: block; }
 .gh { padding: 24px 20px 8px; }
 .lk-h { display: flex; gap: 16px; align-items: flex-start; padding: 12px 20px; }
 .lk-h .ctx { flex: 1; min-width: 0; }
-.lk-h .t { font: 590 26px/32px var(--sf); letter-spacing: -.25px; color: var(--text); }
+.lk-h .t { font: 510 26px/32px var(--sf); letter-spacing: -.25px; color: var(--text); }
 .lk-h .s1 { margin-top: 4px; font: 400 16px/20px var(--sf); letter-spacing: -.24px; color: var(--text); }
-.lk-h .s2 { margin-top: 4px; padding-top: 8px; font: 500 14px/20px var(--sf); letter-spacing: .07px; color: var(--text2); }
+.lk-h .s2 { margin-top: 4px; padding-top: 8px; font: 400 14px/20px var(--sf); letter-spacing: -.08px; color: var(--text2); }
 .lk-logo { flex: none; width: 56px; height: 56px; -webkit-mask: var(--squircle) center/56px 56px no-repeat; mask: var(--squircle) center/56px 56px no-repeat; }
 .lk-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lk-btn { display: block; margin: 16px 20px 20px; width: calc(100% - 40px); height: 48px; border-radius: 24px; background: #212124; color: rgba(255,255,255,.94); font: 500 16px/20px var(--sf); text-align: center; }
@@ -1013,7 +1013,7 @@ const IMG = {
   let S = fresh();
   const renewed = () => P.today === 'apr1';
   const crmBanner = () => P.entry === 'crm' && P.crmv === 'banner';
-  const NEXT_PAY = () => '1' + NB + 'января';
+  const NEXT_PAY = '01.01.2027';
   const STATUS = () => renewed() ? 'Действует до 31.01.2027' : 'Действует с 08.12.2026';
   const pNow = () => S.policy || {};
   const pNext = () => S.next || S.policy || {};
@@ -1581,7 +1581,7 @@ const IMG = {
         '<div class="lk-h"><div class="ctx"><div class="t">Гибкая страховка</div><div class="s1">АльфаСтрахование</div><div class="s2">' + STATUS() + '</div></div><span class="lk-logo">' + im('alfa') + '</span></div>' +
         '<button class="lk-btn">У меня страховой случай</button>' +
         '<div class="lk-tl">' + insTile + giftTile + '</div>' +
-        '<div class="lk-pay"><div class="tt">' + NEXT_PAY() + NB + '2027' + NB + '— <span class="lk-amt">' + fmt(pay) + '</span></div><div class="dd">Ближайший платёж</div></div>' +
+        '<div class="lk-pay"><div class="tt"><span class="lk-amt">' + fmt(pay) + '</span></div><div class="dd">Ближайший платёж ' + NEXT_PAY + '</div></div>' +
         (P.cabBan && canChange() && canGrow(nx) ? '<div class="cab-more">' + moreGifts('cabinet') + '</div>' : '') +
         '<div class="lk-ls">' + li(LK_DOC, 'КИД и' + NB + 'Полис-оферта') + li(LK_DOC, 'Поручение на' + NB + 'перевод') + li(LK_DOC, 'Условия страхования') + '</div>' +
         '<div class="lk-ls">' + li(LK_Q, 'Частые вопросы') + '</div>',
