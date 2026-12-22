@@ -746,7 +746,7 @@ img { display: block; }
 .mph { position: absolute; overflow: hidden; will-change: left, top, width, height, opacity; }
 .btn.ln { position: relative; overflow: hidden; isolation: isolate; }
 .ln-s { position: absolute; left: 0; top: 0; pointer-events: none; }
-.ln-g { position: absolute; left: 0; top: 0; height: 100%; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--dark) calc(100% - 140px), rgba(33,33,36,.86) calc(100% - 112px), rgba(33,33,36,.5) calc(100% - 70px), rgba(33,33,36,.14) calc(100% - 28px), rgba(33,33,36,0)); }
+.ln-g { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font-style: normal; background: var(--dark); color: var(--text-inv); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -1427,16 +1427,15 @@ const IMG = {
     const svg = b.lastElementChild, path = svg.lastElementChild;
     if (!to) svg.style.opacity = 0;
     if (RM || from === to) return;
-    path.animate([{ strokeDashoffset: off(from) }, { strokeDashoffset: off(to) }], { duration: 520, easing: 'cubic-bezier(.4,0,.1,1)' });
-    if (!to) svg.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 520 });
+    path.animate([{ strokeDashoffset: off(from) }, { strokeDashoffset: off(to) }], { duration: 260, easing: 'cubic-bezier(.4,0,.1,1)' });
+    if (!to) svg.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 260 });
     if (to < 1) return;
-    const G = 'rgb(237,238,240)', M = 'rgba(5,8,29,.38)', W = 'rgba(255,255,255,.94)', T = 1000;
+    const G = 'rgb(237,238,240)', M = 'rgba(5,8,29,.38)', T = 500;
     svg.style.opacity = 0;
-    svg.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0, offset: .92 }, { opacity: 0 }], { duration: T });
-    b.animate([{ backgroundColor: G }, { backgroundColor: G }], { duration: T });
-    b.animate([{ color: M }, { color: M, offset: .6 }, { color: W, offset: .74 }, { color: W }], { duration: T });
-    const sh = document.createElement('i'); sh.className = 'ln-g'; sh.style.width = w + 140 + 'px'; b.appendChild(sh);
-    sh.animate([{ transform: 'translateX(-100%)' }, { transform: 'none' }], { duration: T - 400, delay: 400, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'both' }).onfinish = () => sh.remove();
+    svg.animate([{ opacity: 1 }, { opacity: 1 }], { duration: T });
+    b.animate([{ backgroundColor: G, color: M }, { backgroundColor: G, color: M }], { duration: T });
+    const sh = document.createElement('i'); sh.className = 'ln-g'; sh.setAttribute('aria-hidden', 'true'); sh.textContent = b.textContent; b.appendChild(sh);
+    sh.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: T - 220, delay: 220, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }).onfinish = () => sh.remove();
   }
   const pickBtn = (c, n) => '<button class="btn off" disabled><span>Выбрано ' + Math.min(c, n) + ' из' + NB + n + '</span></button>';
   SCREENS.pick = () => {
