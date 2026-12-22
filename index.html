@@ -745,9 +745,12 @@ img { display: block; }
 .btn.got { animation: got .38s cubic-bezier(.3,1.5,.5,1); }
 @keyframes got { 40% { transform: scale(1.035); } }
 .mph { position: absolute; overflow: hidden; will-change: left, top, width, height, opacity; }
-.btn.pk-prog { position: relative; overflow: hidden; }
-.pk-prog .prog { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(38,55,88,.07); }
-.pk-prog span { position: relative; }
+.btn.dr { position: relative; overflow: hidden; isolation: isolate; }
+.btn.dr > span { position: relative; }
+.btn.dr-fl { background: rgba(38,55,88,.06); }
+.dr-c { position: absolute; left: 0; top: 0; width: 100%; height: 56px; z-index: -1; pointer-events: none; }
+.dr-i { position: absolute; left: 0; top: 0; width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
+.dr-fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -1416,10 +1419,171 @@ const IMG = {
       '<span class="pk-q" data-act="giftInfo" data-arg="' + g.id + '">' + SVG.q24 + '</span>' +
       '<span class="cb' + (on ? ' on' : '') + '">' + (on ? SVG.check20 : '<i></i>') + '</span></div>';
   }
-  let pickPrev = 0;
-  const pickPct = (c, n) => n ? Math.round(Math.min(c, n) / n * 100) : 0;
+  const DROPS = (() => {
+    const FS = `precision highp float;
+uniform vec2 R; uniform float T, D; uniform vec3 B[3]; uniform vec2 F;
+vec3 pal(float a){ a = fract(a) * 4.; vec3 v = vec3(.52,.34,1.), b = vec3(.30,.60,1.), c = vec3(.50,.92,1.), k = vec3(1.,.50,.82);
+  float f = smoothstep(0., 1., fract(a));
+  if (a < 1.) return mix(v, b, f); if (a < 2.) return mix(b, c, f); if (a < 3.) return mix(c, k, f); return mix(k, v, f); }
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + vec2(1., 1.)), f.x), f.y); }
+float smin(float a, float b, float k){ float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
+void over(inout vec4 o, vec3 c, float a){ o = vec4(c * a, a) + o * (1. - a); }
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, R.y * D - gl_FragCoord.y) / D;
+  float s = 1e3, au = 0., near = 1e3; vec2 nq = vec2(0.);
+  for (int i = 0; i < 3; i++) { float r = B[i].z; if (r > .5) {
+    vec2 q = p - B[i].xy; float an = atan(q.y, q.x), fi = float(i);
+    float d = length(q) - r - (sin(an * 3. + T * 2.1 + fi) + sin(an * 2. - T * 1.6)) * r * .022;
+    s = smin(s, d, 14.); au += exp(-max(d, 0.) / 30.) * min(1., r / 18.);
+    if (d < near) { near = d; nq = q / r; } } }
+  vec4 o = vec4(0.);
+  float n = ns(p / 26. + vec2(T * .35, -T * .2));
+  over(o, pal(p.x / 170. + n * .5 - T * .1), clamp(au, 0., 1.) * (.30 + .18 * n));
+  float inn = smoothstep(.6, -.6, s);
+  if (inn > 0.) {
+    float h = clamp(-s / 18., 0., 1.), z = sqrt(max(0., 1. - (1. - h) * (1. - h))), fr = 1. - z;
+    vec3 ir = pal(atan(nq.y, nq.x) / 6.2832 + fr * .55 + T * .14);
+    vec3 c = mix(vec3(1.), ir, .12 + .88 * smoothstep(0., .75, fr));
+    c = mix(c, vec3(1.), smoothstep(.30, .02, length((nq - vec2(-.36, -.60)) * vec2(1., 1.7))) * .95);
+    c = mix(c, vec3(1.), smoothstep(.16, 0., abs(length(nq) - .84)) * smoothstep(.2, 1., dot(nq, vec2(.6, .8))) * .55);
+    over(o, c, inn);
+  }
+  if (F.y > .5) {
+    float d = length((p - R * .5) * vec2(1., .75)) + (ns(p / 18. + T * 1.4) - .5) * 26., w = F.x - d;
+    vec3 c = pal(d / 150. - T * .7 + n * .25);
+    c = mix(c, vec3(1.), smoothstep(16., 0., abs(w - 9.)) * .7);
+    vec2 g = floor(p / 4.); float tw = step(.965, h2(g + floor(T * 14.))) * smoothstep(1.9, .4, length(fract(p / 4.) * 4. - 2.));
+    float dk = smoothstep(20., 96., w);
+    c = mix(c, vec3(.1294, .1294, .1412), dk);
+    c = mix(c, vec3(1.), tw * (1. - dk * .75) * smoothstep(130., 40., w) * .9);
+    over(o, c, smoothstep(0., 7., w));
+  }
+  gl_FragColor = o;
+}`;
+    const COL = ['#8557ff', '#4d99ff', '#6fe3ff', '#ff80d1'], Y = 28, RAD = 18, FLY = 460;
+    let cv, gl, U, bad = false, blobs = [], flood = 0, floodAt = 0, raf = 0, last = 0, host = null, W = 320, dpr = 2;
+    let fx, cx, sparks = [];
+    function init() {
+      if (gl || bad) return !bad;
+      cv = document.createElement('canvas'); cv.className = 'dr-c';
+      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+      const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      try {
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'));
+        gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
+        U = {}; ['R', 'T', 'D', 'B', 'F'].forEach(k => { U[k] = gl.getUniformLocation(pr, k); });
+      } catch (err) { console.warn('drops', err); bad = true; gl = null; return false; }
+      fx = document.createElement('canvas'); fx.className = 'dr-fx'; cx = fx.getContext('2d');
+      return true;
+    }
+    function spray(id, tx) {
+      const cb = screenEl.querySelector('.gc-cb[data-arg="' + id + '"]'), ic = cb && cb.closest('.gc').querySelector('.gc-im');
+      if (!ic || !host) return;
+      const S0 = screenEl.getBoundingClientRect(), k = screenEl.clientWidth / S0.width, a = ic.getBoundingClientRect(), b = host.getBoundingClientRect();
+      const x0 = (a.left + a.width / 2 - S0.left) * k, y0 = (a.top + a.height / 2 - S0.top) * k, x1 = (b.left - S0.left) * k + tx, y1 = (b.top - S0.top) * k + Y;
+      const t = performance.now();
+      for (let i = 0; i < 26; i++) {
+        const an = Math.random() * 6.283, q = Math.random() * 24, bend = (Math.random() - .5) * 150;
+        sparks.push({ t0: t + Math.random() * 150, d: 300 + Math.random() * 150, x0: x0 + Math.cos(an) * q, y0: y0 + Math.sin(an) * q,
+          mx: (x0 + x1) / 2 + bend, my: Math.min(y0, y1) + (y1 - y0) * .25 - 34 - Math.random() * 46, x1: x1 + (Math.random() - .5) * 10, y1: y1 + (Math.random() - .5) * 10,
+          r: 1.4 + Math.random() * 2.6, c: COL[i % 4] });
+      }
+    }
+    function drawSparks(now) {
+      if (!sparks.length) { if (fx.isConnected) fx.remove(); return; }
+      if (!fx.isConnected) screenEl.appendChild(fx);
+      const w = screenEl.clientWidth, h = screenEl.clientHeight;
+      if (fx.width !== w * dpr || fx.height !== h * dpr) { fx.width = w * dpr; fx.height = h * dpr; }
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+      sparks = sparks.filter(q => now < q.t0 + q.d);
+      for (const q of sparks) {
+        const u = (now - q.t0) / q.d; if (u < 0) continue;
+        for (let j = 0; j < 5; j++) {
+          const v = Math.max(0, u - j * .035), e = v * v * (3 - 2 * v) * .55 + v * v * .45, m = 1 - e;
+          cx.globalAlpha = Math.min(1, u * 6) * (1 - j * .19); cx.fillStyle = q.c;
+          cx.beginPath(); cx.arc(m * m * q.x0 + 2 * m * e * q.mx + e * e * q.x1, m * m * q.y0 + 2 * m * e * q.my + e * e * q.y1, q.r * (1 - j * .16), 0, 6.283); cx.fill();
+        }
+      }
+      cx.globalAlpha = 1;
+    }
+    function frame(now) {
+      raf = 0;
+      const dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
+      drawSparks(now);
+      if (host && host.isConnected) {
+        for (const b of blobs) {
+          if (now < b.at) continue;
+          b.vx += ((b.tx - b.x) * 190 - b.vx * 25) * dt; b.x += b.vx * dt;
+          b.vr += ((b.tr - b.r) * 330 - b.vr * 19) * dt; b.r = Math.max(0, b.r + b.vr * dt);
+        }
+        blobs.filter(b => b.dead && b.r < .8).forEach(b => b.el.remove());
+        blobs = blobs.filter(b => !(b.dead && b.r < .8));
+        let F = 0;
+        if (flood) {
+          const u = (now - floodAt) / 620;
+          if (u >= 1) { finish(); if (sparks.length) loop(); return; }
+          if (u > 0) { F = (1 - Math.pow(1 - u, 1.7)) * (W / 2 + 125); }
+        }
+        if (!blobs.length && !flood) { cv.remove(); if (sparks.length) loop(); return; }
+        const arr = new Float32Array(9);
+        blobs.slice(0, 3).forEach((b, i) => { arr[i * 3] = b.x; arr[i * 3 + 1] = Y; arr[i * 3 + 2] = b.r;
+          b.el.style.transform = 'translate(' + (b.x - 12) + 'px,' + (Y - 12) + 'px) scale(' + (Math.min(1.15, b.r / RAD) * (flood ? Math.max(0, 1 - (now - flood) / 260) : 1)) + ')'; });
+        if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(56 * dpr); }
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform2f(U.R, W, 56); gl.uniform1f(U.T, (now / 1000) % 600); gl.uniform1f(U.D, dpr); gl.uniform3fv(U.B, arr); gl.uniform2f(U.F, F, F > 0 ? 1 : 0);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        loop();
+      } else if (sparks.length) loop();
+    }
+    const loop = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    function finish() { flood = 0; blobs.forEach(b => { b.el.remove(); b.r = b.vr = 0; b.x = W / 2; b.vx = 0; }); cv.remove(); if (host) host.classList.remove('dr-fl'); }
+    return function (ids, n, fresh) {
+      const btnEl = screenEl.querySelector('.foot .btn');
+      if (!btnEl || RM || !init()) return;
+      const now = performance.now(), full = ids.length >= n && n > 0;
+      host = btnEl; W = btnEl.clientWidth || 320; dpr = Math.min(3, window.devicePixelRatio || 1);
+      if (fresh) { blobs = []; flood = 0; sparks = []; }
+      const added = ids.filter(id => !blobs.some(b => b.id === id && !b.dead));
+      blobs.forEach(b => { if (!ids.includes(b.id)) { b.dead = true; b.tr = 0; } });
+      if (flood && !full) flood = 0;
+      added.forEach(id => {
+        const el = document.createElement('img'); el.className = 'dr-i'; el.src = IMG[GIFT(id).gimg]; el.alt = '';
+        blobs.push({ id: id, el: el, x: 0, vx: 0, r: 0, vr: 0, tr: RAD, slot: -1, at: 0, fresh: true });
+      });
+      if (full) {
+        if (fresh) { blobs.forEach(b => { b.r = 0; b.x = W / 2; b.fresh = false; }); return; }
+        if (added.length) {
+          btnEl.classList.add('dr-fl');
+          blobs.forEach(b => { if (b.dead) return; if (b.fresh) { b.x = W / 2; b.at = now + FLY - 120; b.tr = RAD + 2; b.fresh = false; } b.tx = W / 2; });
+          flood = now + FLY; floodAt = now + FLY + 90;
+          btnEl.animate([{ color: 'transparent' }, { color: 'transparent', offset: .7 }, { color: 'rgba(255,255,255,.94)' }], { duration: FLY + 620 });
+          added.forEach(id => spray(id, W / 2));
+        } else if (!flood) return;
+      } else {
+        const live = blobs.filter(b => !b.dead), spots = [34, W - 34];
+        live.forEach(b => { if (b.slot > 1) b.slot = -1; });
+        live.forEach(b => {
+          if (b.slot < 0) b.slot = [0, 1].find(i => !live.some(o => o.slot === i));
+          b.tx = spots[b.slot]; b.tr = RAD;
+          if (b.fresh) { b.fresh = false; b.x = b.tx; if (fresh) b.r = RAD; else { b.at = now + FLY - 110; spray(b.id, b.tx); } }
+        });
+      }
+      if (!blobs.length && !sparks.length) return;
+      btnEl.classList.add('dr'); btnEl.prepend(cv); blobs.forEach(b => { b.el.style.transform = 'scale(0)'; btnEl.appendChild(b.el); });
+      last = now; loop();
+    };
+  })();
+  const pickBtn = (c, n) => '<button class="btn off" disabled><span>Выбрано ' + Math.min(c, n) + ' из' + NB + n + '</span></button>';
   SCREENS.pick = () => {
-    const n = gN(S.draft), ch = S.pre;
+    const n = gN(S.draft);
+    if (S.pre.length > n) S.pre = S.pre.slice(0, n);
+    const ch = S.pre;
     const row = g => {
       const on = ch.includes(g.id), dim = !on && ch.length >= n;
       return '<div class="pk-r' + (dim ? ' dim' : '') + '"' + (dim ? '' : ' data-act="prePick" data-arg="' + g.id + '"') + '>' + im(g.img) +
@@ -1431,12 +1595,8 @@ const IMG = {
       head: { title: 'Выберите подарки' },
       body: '<div class="gc-grid">' + GIFTS.map(g => gCard(g, ch.includes(g.id) ? 'on' : ch.length >= n ? 'dim' : 'off', 'prePick')).join('') + '</div>',
       footCls: 'f20',
-      foot: ch.length !== n ? '<button class="btn off pk-prog" disabled><i class="prog" style="width:' + pickPct(ch.length, n) + '%"></i><span>Выбрано ' + Math.min(ch.length, n) + ' из' + NB + n + '</span></button>' : btn('Подтвердить', 'preNext'),
-      after: () => {
-        const el = screenEl.querySelector('.pk-prog .prog'), to = pickPct(ch.length, n), from = animDir ? 0 : pickPrev;
-        if (el && !RM && from !== to) el.animate([{ width: from + '%' }, { width: to + '%' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        pickPrev = to;
-      }
+      foot: ch.length !== n ? pickBtn(ch.length, n) : btn('Подтвердить', 'preNext'),
+      after: () => DROPS(ch, n, !!animDir)
     };
   };
   const GINFO = {
@@ -1494,7 +1654,7 @@ const IMG = {
     const tabs = '<div class="mtabs">' + [['apr', 'Текущий месяц'], ['may', 'Следующий месяц']].map(t => '<button class="tag' + (m === t[0] ? ' on' : '') + '" data-act="gtab" data-arg="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
     const wait = m === 'may' && !renewed(), grow = false;
     const more = grow && !wait ? '<div class="px" style="padding-top:24px">' + moreGifts('gifts') + '</div>' : '';
-    let body = tabs + more, foot = '', pickMode = false;
+    let body = tabs + more, foot = '', pickMode = false, drops = null;
     if (m === 'arch') {
       body += '<div class="gempty">' + im('giftbox', 'off') + '<div class="h20">Пока пусто</div><div class="r16 sec">Здесь будут подарки прошлых месяцев</div></div>';
     } else if (m === 'may' && !renewed()) {
@@ -1507,13 +1667,14 @@ const IMG = {
         const left = fr - S.sel.length;
         const st = g => chosen.includes(g.id) ? 'done' : S.sel.includes(g.id) ? 'on' : left <= 0 ? 'dim' : 'off';
         body += '<div class="gc-grid">' + GIFTS.map(g => gCard(g, st(g), 'pick')).join('') + '</div>'; pickMode = true;
-        foot = left > 0 ? '<button class="btn off" disabled>Выбрано ' + (chosen.length + S.sel.length) + ' из' + NB + n + '</button>' : btn('Подтвердить', 'confirmGifts');
+        foot = left > 0 ? pickBtn(chosen.length + S.sel.length, n) : btn('Подтвердить', 'confirmGifts');
+        drops = () => DROPS(chosen.concat(S.sel), n, !!animDir);
       } else {
         if (m === 'apr') body += cvCoach('Используйте подарки до' + NB + 'конца месяца');
         body += '<div class="gc-grid">' + chosen.map(id => gCard(GIFT(id), 'done', '', id + (m === 'apr' ? ':own' : ''))).join('') + '</div>';
       }
     }
-    return { head: { title: pickMode ? 'Выберите подарки' : 'Подарки' }, body: body, foot: foot, footCls: pickMode ? 'f20' : '' };
+    return { head: { title: pickMode ? 'Выберите подарки' : 'Подарки' }, body: body, foot: foot, footCls: pickMode ? 'f20' : '', after: drops };
   };
   const ctile = (l, v, s1, s2, o) => {
     o = o || {};
