@@ -1662,8 +1662,8 @@ void main(){
     if (m === 'arch') {
       body += '<div class="gempty">' + im('giftbox', 'off') + '<div class="h20">Пока пусто</div><div class="r16 sec">Здесь будут подарки прошлых месяцев</div></div>';
     } else if (m === 'may' && !renewed()) {
-      body += '<div class="alv"><span class="alv-ic">' + im('hourglass') + '</span><div class="alv-t">Добавим новые подарки 8' + NB + 'декабря</div>' +
-        '<div class="alv-s">Если не' + NB + 'выберете новые, сохраним те' + NB + 'же' + (grow ? ' За каждые ' + fmt(PER) + ' в' + NB + 'месяц получите ещё один подарок' : '') + '</div>' +
+      body += '<div class="alv"><span class="alv-ic">' + im('hourglass') + '</span><div class="alv-t">Добавим новые подарки<br>8' + NB + 'декабря</div>' +
+        '<div class="alv-s">Если не' + NB + 'выберете новые,<br>сохраним те' + NB + 'же' + (grow ? ' За каждые ' + fmt(PER) + ' в' + NB + 'месяц получите ещё один подарок' : '') + '</div>' +
         (grow ? '<button class="alv-b" data-act="toChange" data-arg="gifts">Получить больше подарков</button>' : '') + '</div>';
     } else {
       const chosen = S.gifts[m], n = slots(m), fr = n - chosen.length;
