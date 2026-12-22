@@ -975,18 +975,18 @@ const IMG = {
     health: { 299: ['Выплаты до ' + fmt(300000)], 599: ['Выплаты до ' + fmt(500000)] }
   };
   const GIFTS = [
-    { id: 'psy', name: 'Психолог', sub: '2 онлайн-консультации', img: 'g_psy', gimg: 'gc_psy', hero: 'gh_psy', grp: 'svc', tint: '#e3e6fe' },
-    { id: 'telemed', name: 'Врач онлайн', sub: '3 консультации', img: 'g_tele', gimg: 'gc_tele', hero: 'gh_tele', grp: 'svc', tint: '#eecfe1' },
-    { id: 'master', name: 'Мастер на' + NB + 'час', sub: '2 услуги на' + NB + 'выбор', img: 'r_cone', gimg: 'gc_master', hero: 'gh_master', grp: 'svc', tint: '#fce2b1' },
-    { id: 'checkup', name: 'Чек-ап', sub: 'Базовый', img: 'r_aid', gimg: 'gc_checkup', hero: 'gh_checkup', grp: 'svc', tint: '#e3eefe' },
-    { id: 'road', name: 'Техпомощь', sub: '2 услуги на' + NB + 'выбор', img: 'g_road', gimg: 'gc_road', hero: 'gh_road', grp: 'svc', tint: '#bff0a8' },
-    { id: 'law', name: 'Юрист', sub: 'Устная онлайн консультация', img: 'g_law', gimg: 'gc_law', hero: 'gh_law', grp: 'svc', tint: '#eecfe1' }
+    { id: 'psy', name: 'Услуги психолога', sub: '2 сессии', img: 'g_psy', gimg: 'gc_psy', hero: 'gh_psy', grp: 'svc', tint: '#e3e6fe' },
+    { id: 'telemed', name: 'Приём терапевта', sub: '3 консультации', img: 'g_tele', gimg: 'gc_tele', hero: 'gh_tele', grp: 'svc', tint: '#eecfe1' },
+    { id: 'master', name: 'Мастер на' + NB + 'час', sub: '2 услуги', img: 'r_cone', gimg: 'gc_master', hero: 'gh_master', grp: 'svc', tint: '#fce2b1' },
+    { id: 'checkup', name: 'Чекап', sub: 'Анализы и' + NB + 'консультация', img: 'r_aid', gimg: 'gc_checkup', hero: 'gh_checkup', grp: 'svc', tint: '#e3eefe' },
+    { id: 'road', name: 'Техпомощь', sub: '2 услуги', img: 'g_road', gimg: 'gc_road', hero: 'gh_road', grp: 'svc', tint: '#bff0a8' },
+    { id: 'law', name: 'Помощь юриста', sub: '1 консультация', img: 'g_law', gimg: 'gc_law', hero: 'gh_law', grp: 'svc', tint: '#eecfe1' }
   ];
   const GIFT = id => GIFTS.find(g => g.id === id);
   const DEF_GIFTS = ['telemed', 'road', 'law'];
   const CAROUSEL = [
     ['g_tele', 'Консультация врача онлайн'],
-    ['r_aid', 'Чек-ап здоровья'],
+    ['r_aid', 'Чекап здоровья'],
     ['r_cone', 'Мастер на' + NB + 'час'],
     ['g_law', 'Консультация юриста онлайн'],
     ['g_road', 'Техпомощь на' + NB + 'дороге']
@@ -1052,7 +1052,7 @@ const IMG = {
   const FAQ_A = {
     'Что можно застраховать?': ['Карты и счета — от мошенников, до' + NB + '200' + NNB + '000' + NNB + '₽.', 'Телефон — при повреждении, до' + NB + '20' + NNB + '000' + NNB + '₽.', 'Здоровье — при травмах, до' + NB + '400' + NNB + '000' + NNB + '₽.', 'Можно выбрать одно, два или всё сразу. Каждая страховка — 299' + NB + '₽ в' + NB + 'месяц'],
     'Можно ли поменять состав?': ['Да, хоть каждый месяц.', 'Можно заменить одну страховку на другую, добавить или убрать.', 'Новый состав начнёт действовать с' + NB + '1' + NB + 'числа следующего месяца'],
-    'Как работают подарки?': ['За каждую страховку — один подарок в' + NB + 'месяц: психолог, юрист, врач онлайн, мастер на' + NB + 'час, чек-ап или техпомощь.', 'Подарки станут доступны через 5' + NB + 'дней после оплаты.', 'Каждый месяц их можно выбрать заново']
+    'Как работают подарки?': ['За каждую страховку — один подарок в' + NB + 'месяц: психолог, юрист, терапевт, мастер на' + NB + 'час, чекап или техпомощь.', 'Подарки станут доступны через 5' + NB + 'дней после оплаты.', 'Каждый месяц их можно выбрать заново']
   };
   const FAQ_Q = Object.keys(FAQ_A);
   const faq = qs => '<div class="card faq">' + qs.map(q => '<div class="q r16s"' + (FAQ_A[q] ? ' data-act="faq" data-arg="' + FAQ_Q.indexOf(q) + '"' : '') + '><span>' + q + '</span>' + chevR() + '</div>').join('') + '<span class="btn-s wide">Все вопросы</span></div>';
@@ -1132,7 +1132,7 @@ const IMG = {
     '<div class="lnd-b wide" style="background:#d8eaff"><div class="m14">Телефон разобьётся<br>или попадёт в' + NB + 'воду</div>' + im('lnd_b3') + '</div></div>';
   const LND_GIFTS = () => '<div class="lnd-gifts">' +
     [['lnd_g1', 'Психолог', 'psy'], ['lnd_g2', 'Юрист', 'law'], ['lnd_g3', 'Мастер на час', 'master'],
-     ['lnd_g4', 'Врач', 'telemed'], ['lnd_g5', 'Чек-ап', 'checkup'], ['lnd_g6', 'Техпомощь', 'road']]
+     ['lnd_g4', 'Терапевт', 'telemed'], ['lnd_g5', 'Чекап', 'checkup'], ['lnd_g6', 'Техпомощь', 'road']]
       .map(g => '<button class="lnd-g" data-act="giftInfo" data-arg="' + g[2] + '"><span class="lnd-g-t">' + im(g[0]) + '</span><span class="r13s">' + g[1] + '</span></button>').join('') + '</div>';
   const STEPS = o => '<div class="steps" style="padding-top:24px">' +
     [['1', 'Выберите, что застраховать', 'Карты, телефон, здоровье или всё' + NB + 'сразу'],
