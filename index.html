@@ -746,7 +746,7 @@ img { display: block; }
 .mph { position: absolute; overflow: hidden; will-change: left, top, width, height, opacity; }
 .btn.ln { position: relative; overflow: hidden; isolation: isolate; }
 .ln-s { position: absolute; left: 0; top: 0; pointer-events: none; }
-.ln-g { position: absolute; left: 0; top: 0; height: 100%; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--dark) calc(100% - 140px), rgba(52,46,72,.96) calc(100% - 112px), rgba(128,108,190,.72) calc(100% - 78px), rgba(190,166,240,.42) calc(100% - 46px), rgba(240,190,224,.18) calc(100% - 20px), rgba(240,190,224,0)); }
+.ln-g { position: absolute; left: 0; top: 0; height: 100%; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--dark) calc(100% - 140px), rgba(33,33,36,.86) calc(100% - 112px), rgba(33,33,36,.5) calc(100% - 70px), rgba(33,33,36,.14) calc(100% - 28px), rgba(33,33,36,0)); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 </style>
 </head>
@@ -1422,9 +1422,8 @@ const IMG = {
     if (!b || (to === 1 && (from === 1 || RM)) || (!to && !from)) return;
     const w = b.clientWidth, h = b.clientHeight, r = h / 2 - 1, off = v => 100 - v * 100;
     b.classList.add('ln');
-    b.insertAdjacentHTML('beforeend', '<svg class="ln-s" width="' + w + '" height="' + h + '" fill="none"><defs><linearGradient id="lnG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + w + '" y2="' + h + '">' +
-      '<stop stop-color="#8fb8ff"/><stop offset=".3" stop-color="#b49cff"/><stop offset=".55" stop-color="#f0a3d4"/><stop offset=".78" stop-color="#b49cff"/><stop offset="1" stop-color="#86d5f2"/></linearGradient></defs>' +
-      '<path pathLength="100" stroke="url(#lnG)" stroke-width="2" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="' + off(to) + '" d="M' + w / 2 + ' 1H' + (w - r - 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + 2 * r + 'H' + (r + 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + -2 * r + 'Z"/></svg>');
+    b.insertAdjacentHTML('beforeend', '<svg class="ln-s" width="' + w + '" height="' + h + '" fill="none">' +
+      '<path pathLength="100" stroke="#212124" stroke-width="2" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="' + off(to) + '" d="M' + w / 2 + ' 1H' + (w - r - 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + 2 * r + 'H' + (r + 1) + 'a' + r + ' ' + r + ' 0 0 1 0 ' + -2 * r + 'Z"/></svg>');
     const svg = b.lastElementChild, path = svg.lastElementChild;
     if (!to) svg.style.opacity = 0;
     if (RM || from === to) return;
