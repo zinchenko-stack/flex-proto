@@ -1395,7 +1395,7 @@ const IMG = {
       foot = btn('К полису', 'toCabinet');
     } else {
       title = 'Изменения сохранены';
-      text = 'Они начнут действовать с' + NB + CH().d;
+      text = 'Изменим страховку с' + NB + CH().d;
       foot = btn('К полису', 'toCabinet');
     }
     return {
@@ -1836,11 +1836,11 @@ void main(){
     const gifts = S.cmode === 'swap' ? [] : S.pre.map(GIFT).map(g => row(im(g.gimg), g.name, g.sub));
     return {
       head: { title: 'Подтверждение' },
-      body: '<div class="cv-coach hg"><span class="fc">' + im('hourglass') + '</span><div class="bb">Изменения начнут действовать с' + NB + CH().d + '</div></div>' +
-        '<div class="chg">' + sec('Добавим', add.map(ins)) + sec('Уберём', gone.map(ins)) + sec('Подарки на' + NB + 'январь', gifts) + '</div>',
+      body: '<div class="cv-coach hg"><span class="fc">' + im('hourglass') + '</span><div class="bb">Изменим страховку с' + NB + CH().d + '</div></div>' +
+        '<div class="chg">' + sec('Что добавим', add.map(ins)) + sec('Что уберём', gone.map(ins)) + sec('Подарки на' + NB + 'январь', gifts) + '</div>',
       footCls: 'f20',
       foot: '<div class="chg-d">Нажимая на' + NB + 'кнопку, вы соглашаетесь с' + NB + '<u>условиями страхования</u> и' + NB + '<u>поручением</u></div>' +
-        pricePlate('Перейти', S.cmode === 'swap' ? 'Без доплаты' : 'за ' + fmt(sum(now)) + ' в' + NB + 'месяц', 'changePay')
+        pricePlate(S.cmode === 'swap' ? 'Сохранить' : 'Перейти', S.cmode === 'swap' ? 'Без доплаты' : 'за ' + fmt(sum(now)) + ' в' + NB + 'месяц', 'changePay')
     };
   };
   function startDraft() {
