@@ -320,7 +320,7 @@ img { display: block; }
 .sc-im.h img { object-fit: contain; }
 .sc-t { font: 510 16px/24px var(--sf); letter-spacing: -.05px; color: var(--text); }
 .sc-s { margin-top: 2px; font: 400 12px/16px var(--sf); letter-spacing: .06px; color: rgba(4,4,19,.55); }
-.sc-b { height: 32px; width: 100%; display: flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 1000px; background: #212124; color: rgba(255,255,255,.94); font: 510 14px/20px var(--sf); letter-spacing: .07px; }
+.sc-b { height: 32px; width: 100%; display: flex; align-items: center; justify-content: center; padding: 0 12px; white-space: nowrap; border-radius: 1000px; background: #212124; color: rgba(255,255,255,.94); font: 510 14px/20px var(--sf); letter-spacing: .07px; }
 .sc-b.on { background: rgba(38,55,88,.06); color: var(--text); }
 .sc-b.dis { background: rgba(38,55,88,.06); color: rgba(5,8,29,.38); cursor: default; }
 .sc-b { position: relative; }
@@ -1050,7 +1050,7 @@ const IMG = {
     return s + '</div>';
   }
   const FAQ_A = {
-    'Что можно застраховать?': ['Карты и счета — от мошенников, до' + NB + '200' + NNB + '000' + NNB + '₽.', 'Телефон — при повреждении, до' + NB + '20' + NNB + '000' + NNB + '₽.', 'Здоровье — при травмах, до' + NB + '400' + NNB + '000' + NNB + '₽.', 'Можно выбрать одно, два или всё сразу. Каждая страховка — 299' + NB + '₽ в' + NB + 'месяц'],
+    'Что можно застраховать?': ['Карты и счета — до' + NB + '200' + NNB + '000' + NNB + '₽ при' + NB + 'мошенничестве.', 'Телефон — до' + NB + '20' + NNB + '000' + NNB + '₽ при' + NB + 'повреждениях.', 'Здоровье — до' + NB + '400' + NNB + '000' + NNB + '₽ при' + NB + 'травмах.', 'Можно выбрать одно, два или всё сразу. Каждая страховка — 299' + NB + '₽ в' + NB + 'месяц'],
     'Можно ли поменять состав?': ['Да, хоть каждый месяц.', 'Можно заменить одну страховку на другую, добавить или убрать.', 'Новый состав начнёт действовать с' + NB + '1' + NB + 'числа следующего месяца'],
     'Как работают подарки?': ['За каждую страховку — один подарок в' + NB + 'месяц: психолог, юрист, терапевт, мастер на' + NB + 'час, чекап или техпомощь.', 'Подарки станут доступны через 5' + NB + 'дней после оплаты.', 'Каждый месяц их можно выбрать заново']
   };
@@ -1258,9 +1258,9 @@ const IMG = {
     };
   };
   const SC = {
-    cards: ['sc_cards', '', 'От мошенников<br>до' + NB + '200' + NB + '000' + NB + '₽', 'Выплаты<br>до' + NB + '200' + NB + '000' + NB + '₽'],
-    phone: ['sc_phone', ' p', 'При повреждении<br>до' + NB + '20' + NB + '000' + NB + '₽', 'Выплаты<br>до' + NB + '20' + NB + '000' + NB + '₽'],
-    health: ['sc_health', ' h', 'При травмах<br>до' + NB + '400' + NB + '000' + NB + '₽', 'Выплаты<br>до' + NB + '400' + NB + '000' + NB + '₽']
+    cards: ['sc_cards', '', 'До' + NB + '200' + NB + '000' + NB + '₽<br>при' + NB + 'мошенничестве', 'Выплаты<br>до' + NB + '200' + NB + '000' + NB + '₽'],
+    phone: ['sc_phone', ' p', 'До' + NB + '20' + NB + '000' + NB + '₽<br>при' + NB + 'повреждениях', 'Выплаты<br>до' + NB + '20' + NB + '000' + NB + '₽'],
+    health: ['sc_health', ' h', 'До' + NB + '400' + NB + '000' + NB + '₽<br>при' + NB + 'травмах', 'Выплаты<br>до' + NB + '400' + NB + '000' + NB + '₽']
   };
   const cvCoach = t => '<div class="cv-coach"><span class="fc">' + im('cv_face') + '</span><div class="bb">' + t + '</div></div>';
   function scCard(k, st, act) {
@@ -1270,7 +1270,7 @@ const IMG = {
     const ctx = st === 'saved' ? 'saved' : 'info';
     const button = disabled
       ? '<button class="sc-b dis" data-act="noop" disabled>Добавлено</button>'
-      : '<button class="sc-b pr' + (st === 'on' ? ' on' : '') + '" data-act="' + act + '" data-arg="' + k + '">' + (st === 'on' ? 'Добавлено' : fmt(299) + '/мес') + '</button>';
+      : '<button class="sc-b pr' + (st === 'on' ? ' on' : '') + '" data-act="' + act + '" data-arg="' + k + '">' + (st === 'on' ? 'Добавлено' : fmt(299) + ' в' + NB + 'месяц') + '</button>';
     return '<div class="sc" id="sel-' + k + '" data-act="terms" data-arg="' + k + ':299:' + ctx + '">' +
       '<span class="sc-im' + c[1] + '">' + im(c[0]) + '</span>' +
       '<div><div class="sc-t">' + D.name + '</div><div class="sc-s">' + subtitle + '</div></div>' + button + '</div>';
